@@ -100,11 +100,13 @@ message GetTryEventResponse {
 
 message VisitTopRequest {
 	int64 event_id = 1;
+	bool skip_visit_count = 2;
 }
 
 message VisitTopResponse {
 	.entity.Notification notification = 1;
 	int32 challenge_music_total_my_rank = 2;
+	repeated .entity.ChallengeMusicScore challenge_music_scores = 3;
 }
 
 service EventService {

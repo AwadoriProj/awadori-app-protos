@@ -54,6 +54,8 @@ message ChatDisplaySettings {
 	bool world_filter_stamp = 3;
 	bool world_filter_entertain = 4;
 	repeated TopicSetting topics = 5;
+	bool world_filter_gacha_result = 6;
+	bool world_filter_live_result = 7;
 }
 
 message ClientSetChatSettingsRequest {

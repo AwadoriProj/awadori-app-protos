@@ -253,6 +253,58 @@ func (x *ChallengeLive) GetPoint() int32 {
 	return 0
 }
 
+type ChallengeMusicScore struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ChallengeMusicId int64                  `protobuf:"varint,1,opt,name=challenge_music_id,json=challengeMusicId,proto3" json:"challenge_music_id,omitempty"`
+	HighScore        int32                  `protobuf:"varint,2,opt,name=high_score,json=highScore,proto3" json:"high_score,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ChallengeMusicScore) Reset() {
+	*x = ChallengeMusicScore{}
+	mi := &file_entity_event_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChallengeMusicScore) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChallengeMusicScore) ProtoMessage() {}
+
+func (x *ChallengeMusicScore) ProtoReflect() protoreflect.Message {
+	mi := &file_entity_event_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChallengeMusicScore.ProtoReflect.Descriptor instead.
+func (*ChallengeMusicScore) Descriptor() ([]byte, []int) {
+	return file_entity_event_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ChallengeMusicScore) GetChallengeMusicId() int64 {
+	if x != nil {
+		return x.ChallengeMusicId
+	}
+	return 0
+}
+
+func (x *ChallengeMusicScore) GetHighScore() int32 {
+	if x != nil {
+		return x.HighScore
+	}
+	return 0
+}
+
 type TryProgress struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TryType       int32                  `protobuf:"varint,1,opt,name=try_type,json=tryType,proto3" json:"try_type,omitempty"`
@@ -263,7 +315,7 @@ type TryProgress struct {
 
 func (x *TryProgress) Reset() {
 	*x = TryProgress{}
-	mi := &file_entity_event_proto_msgTypes[4]
+	mi := &file_entity_event_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -275,7 +327,7 @@ func (x *TryProgress) String() string {
 func (*TryProgress) ProtoMessage() {}
 
 func (x *TryProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_event_proto_msgTypes[4]
+	mi := &file_entity_event_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -288,7 +340,7 @@ func (x *TryProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TryProgress.ProtoReflect.Descriptor instead.
 func (*TryProgress) Descriptor() ([]byte, []int) {
-	return file_entity_event_proto_rawDescGZIP(), []int{4}
+	return file_entity_event_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *TryProgress) GetTryType() int32 {
@@ -315,7 +367,7 @@ type TryMusicScore struct {
 
 func (x *TryMusicScore) Reset() {
 	*x = TryMusicScore{}
-	mi := &file_entity_event_proto_msgTypes[5]
+	mi := &file_entity_event_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -327,7 +379,7 @@ func (x *TryMusicScore) String() string {
 func (*TryMusicScore) ProtoMessage() {}
 
 func (x *TryMusicScore) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_event_proto_msgTypes[5]
+	mi := &file_entity_event_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -340,7 +392,7 @@ func (x *TryMusicScore) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TryMusicScore.ProtoReflect.Descriptor instead.
 func (*TryMusicScore) Descriptor() ([]byte, []int) {
-	return file_entity_event_proto_rawDescGZIP(), []int{5}
+	return file_entity_event_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *TryMusicScore) GetTryMusicId() int64 {
@@ -368,7 +420,7 @@ type TryEvent struct {
 
 func (x *TryEvent) Reset() {
 	*x = TryEvent{}
-	mi := &file_entity_event_proto_msgTypes[6]
+	mi := &file_entity_event_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -380,7 +432,7 @@ func (x *TryEvent) String() string {
 func (*TryEvent) ProtoMessage() {}
 
 func (x *TryEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_event_proto_msgTypes[6]
+	mi := &file_entity_event_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -393,7 +445,7 @@ func (x *TryEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TryEvent.ProtoReflect.Descriptor instead.
 func (*TryEvent) Descriptor() ([]byte, []int) {
-	return file_entity_event_proto_rawDescGZIP(), []int{6}
+	return file_entity_event_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *TryEvent) GetEventId() int64 {
@@ -434,7 +486,7 @@ type TryLiveResult struct {
 
 func (x *TryLiveResult) Reset() {
 	*x = TryLiveResult{}
-	mi := &file_entity_event_proto_msgTypes[7]
+	mi := &file_entity_event_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -446,7 +498,7 @@ func (x *TryLiveResult) String() string {
 func (*TryLiveResult) ProtoMessage() {}
 
 func (x *TryLiveResult) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_event_proto_msgTypes[7]
+	mi := &file_entity_event_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -459,7 +511,7 @@ func (x *TryLiveResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TryLiveResult.ProtoReflect.Descriptor instead.
 func (*TryLiveResult) Descriptor() ([]byte, []int) {
-	return file_entity_event_proto_rawDescGZIP(), []int{7}
+	return file_entity_event_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *TryLiveResult) GetClearedTryMissionIds() []int64 {
@@ -544,7 +596,11 @@ const file_entity_event_proto_rawDesc = "" +
 	"\x05count\x18\x03 \x01(\x05R\x05count\"@\n" +
 	"\rChallengeLive\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\x03R\aeventId\x12\x14\n" +
-	"\x05point\x18\x02 \x01(\x05R\x05point\">\n" +
+	"\x05point\x18\x02 \x01(\x05R\x05point\"b\n" +
+	"\x13ChallengeMusicScore\x12,\n" +
+	"\x12challenge_music_id\x18\x01 \x01(\x03R\x10challengeMusicId\x12\x1d\n" +
+	"\n" +
+	"high_score\x18\x02 \x01(\x05R\thighScore\">\n" +
 	"\vTryProgress\x12\x19\n" +
 	"\btry_type\x18\x01 \x01(\x05R\atryType\x12\x14\n" +
 	"\x05level\x18\x02 \x01(\x05R\x05level\"P\n" +
@@ -585,25 +641,26 @@ func file_entity_event_proto_rawDescGZIP() []byte {
 	return file_entity_event_proto_rawDescData
 }
 
-var file_entity_event_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_entity_event_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_entity_event_proto_goTypes = []any{
 	(*LiveEventReward)(nil),     // 0: entity.LiveEventReward
 	(*Event)(nil),               // 1: entity.Event
 	(*EventBoxGachaReward)(nil), // 2: entity.EventBoxGachaReward
 	(*ChallengeLive)(nil),       // 3: entity.ChallengeLive
-	(*TryProgress)(nil),         // 4: entity.TryProgress
-	(*TryMusicScore)(nil),       // 5: entity.TryMusicScore
-	(*TryEvent)(nil),            // 6: entity.TryEvent
-	(*TryLiveResult)(nil),       // 7: entity.TryLiveResult
-	(*RewardResource)(nil),      // 8: entity.RewardResource
+	(*ChallengeMusicScore)(nil), // 4: entity.ChallengeMusicScore
+	(*TryProgress)(nil),         // 5: entity.TryProgress
+	(*TryMusicScore)(nil),       // 6: entity.TryMusicScore
+	(*TryEvent)(nil),            // 7: entity.TryEvent
+	(*TryLiveResult)(nil),       // 8: entity.TryLiveResult
+	(*RewardResource)(nil),      // 9: entity.RewardResource
 }
 var file_entity_event_proto_depIdxs = []int32{
-	4, // 0: entity.TryEvent.progresses:type_name -> entity.TryProgress
-	5, // 1: entity.TryEvent.music_scores:type_name -> entity.TryMusicScore
-	8, // 2: entity.TryLiveResult.gained_rewards:type_name -> entity.RewardResource
-	4, // 3: entity.TryLiveResult.progresses:type_name -> entity.TryProgress
-	8, // 4: entity.TryLiveResult.try_level_rewards:type_name -> entity.RewardResource
-	8, // 5: entity.TryLiveResult.try_music_total_score_rewards:type_name -> entity.RewardResource
+	5, // 0: entity.TryEvent.progresses:type_name -> entity.TryProgress
+	6, // 1: entity.TryEvent.music_scores:type_name -> entity.TryMusicScore
+	9, // 2: entity.TryLiveResult.gained_rewards:type_name -> entity.RewardResource
+	5, // 3: entity.TryLiveResult.progresses:type_name -> entity.TryProgress
+	9, // 4: entity.TryLiveResult.try_level_rewards:type_name -> entity.RewardResource
+	9, // 5: entity.TryLiveResult.try_music_total_score_rewards:type_name -> entity.RewardResource
 	6, // [6:6] is the sub-list for method output_type
 	6, // [6:6] is the sub-list for method input_type
 	6, // [6:6] is the sub-list for extension type_name
@@ -623,7 +680,7 @@ func file_entity_event_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_entity_event_proto_rawDesc), len(file_entity_event_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

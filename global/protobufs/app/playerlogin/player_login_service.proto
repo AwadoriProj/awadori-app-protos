@@ -33,6 +33,7 @@ message PlayerLoginResponse {
 	string cpServerId = 2;
 	string cpServerName = 3;
 	uint32 isNewUser = 4;
+	string battleTicket = 5;
 }
 
 message PlayerPreLoginResponse {

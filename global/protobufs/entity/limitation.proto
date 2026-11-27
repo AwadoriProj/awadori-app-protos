@@ -15,4 +15,5 @@ message Limitation {
 	LimitationType limitation_type = 1;
 	string message = 2;
 	int64 limitation_id = 3;
+	int64 end_at = 4;
 }

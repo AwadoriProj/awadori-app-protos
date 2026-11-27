@@ -94,3 +94,17 @@ message ArenaDedicatedDecks {
 	repeated DeckCard cards = 3;
 	bool is_new = 4;
 }
+
+message ArenaPointChangeDetail {
+	int64 before_point = 1;
+	int64 after_point = 2;
+	int64 diff_point = 3;
+	int64 gain_point = 4;
+	int64 base_point = 5;
+	int64 adjusted_point = 6;
+	int64 high_point_penalty = 7;
+	int64 catch_up_bonus = 8;
+	int64 support_item_point = 9;
+	int64 min_guarantee_point = 10;
+	int64 after_rank_id = 11;
+}

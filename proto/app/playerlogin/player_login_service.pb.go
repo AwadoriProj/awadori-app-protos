@@ -221,6 +221,7 @@ type PlayerLoginResponse struct {
 	CpServerId    string                   `protobuf:"bytes,2,opt,name=cpServerId,proto3" json:"cpServerId,omitempty"`
 	CpServerName  string                   `protobuf:"bytes,3,opt,name=cpServerName,proto3" json:"cpServerName,omitempty"`
 	IsNewUser     uint32                   `protobuf:"varint,4,opt,name=isNewUser,proto3" json:"isNewUser,omitempty"`
+	BattleTicket  string                   `protobuf:"bytes,5,opt,name=battleTicket,proto3" json:"battleTicket,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -281,6 +282,13 @@ func (x *PlayerLoginResponse) GetIsNewUser() uint32 {
 		return x.IsNewUser
 	}
 	return 0
+}
+
+func (x *PlayerLoginResponse) GetBattleTicket() string {
+	if x != nil {
+		return x.BattleTicket
+	}
+	return ""
 }
 
 type PlayerPreLoginResponse struct {
@@ -540,7 +548,7 @@ const file_app_playerlogin_player_login_service_proto_rawDesc = "" +
 	"\x04adId\x18\x01 \x01(\tR\x04adId\x12\x1e\n" +
 	"\n" +
 	"identifier\x18\x02 \x01(\tR\n" +
-	"identifier\"\xb1\x01\n" +
+	"identifier\"\xd5\x01\n" +
 	"\x13PlayerLoginResponse\x128\n" +
 	"\n" +
 	"credential\x18\x01 \x01(\v2\x18.entity.PlayerCredentialR\n" +
@@ -549,7 +557,8 @@ const file_app_playerlogin_player_login_service_proto_rawDesc = "" +
 	"cpServerId\x18\x02 \x01(\tR\n" +
 	"cpServerId\x12\"\n" +
 	"\fcpServerName\x18\x03 \x01(\tR\fcpServerName\x12\x1c\n" +
-	"\tisNewUser\x18\x04 \x01(\rR\tisNewUser\"D\n" +
+	"\tisNewUser\x18\x04 \x01(\rR\tisNewUser\x12\"\n" +
+	"\fbattleTicket\x18\x05 \x01(\tR\fbattleTicket\"D\n" +
 	"\x16PlayerPreLoginResponse\x12*\n" +
 	"\x10isAccountCreated\x18\x01 \x01(\bR\x10isAccountCreated\"\x16\n" +
 	"\x14GetServerListRequest\"\xb4\x02\n" +

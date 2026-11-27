@@ -795,13 +795,14 @@ func (x *JudgementCount) GetTotalCount() int32 {
 }
 
 type GekisouSectionResult struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SectionIndex  int32                  `protobuf:"varint,1,opt,name=section_index,json=sectionIndex,proto3" json:"section_index,omitempty"`
-	JustCount     int32                  `protobuf:"varint,2,opt,name=just_count,json=justCount,proto3" json:"just_count,omitempty"`
-	Combo         int32                  `protobuf:"varint,3,opt,name=combo,proto3" json:"combo,omitempty"`
-	LuckPoint     int32                  `protobuf:"varint,4,opt,name=luck_point,json=luckPoint,proto3" json:"luck_point,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	SectionIndex       int32                  `protobuf:"varint,1,opt,name=section_index,json=sectionIndex,proto3" json:"section_index,omitempty"`
+	JustCount          int32                  `protobuf:"varint,2,opt,name=just_count,json=justCount,proto3" json:"just_count,omitempty"`
+	Combo              int32                  `protobuf:"varint,3,opt,name=combo,proto3" json:"combo,omitempty"`
+	LuckPoint          int32                  `protobuf:"varint,4,opt,name=luck_point,json=luckPoint,proto3" json:"luck_point,omitempty"`
+	GekisouMissionType int32                  `protobuf:"varint,5,opt,name=gekisou_mission_type,json=gekisouMissionType,proto3" json:"gekisou_mission_type,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *GekisouSectionResult) Reset() {
@@ -858,6 +859,13 @@ func (x *GekisouSectionResult) GetCombo() int32 {
 func (x *GekisouSectionResult) GetLuckPoint() int32 {
 	if x != nil {
 		return x.LuckPoint
+	}
+	return 0
+}
+
+func (x *GekisouSectionResult) GetGekisouMissionType() int32 {
+	if x != nil {
+		return x.GekisouMissionType
 	}
 	return 0
 }
@@ -1625,14 +1633,15 @@ const file_entity_live_proto_rawDesc = "" +
 	"\x0eJudgementCount\x12\x1c\n" +
 	"\tjudgement\x18\x01 \x01(\x05R\tjudgement\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\"\x8f\x01\n" +
+	"totalCount\"\xc1\x01\n" +
 	"\x14GekisouSectionResult\x12#\n" +
 	"\rsection_index\x18\x01 \x01(\x05R\fsectionIndex\x12\x1d\n" +
 	"\n" +
 	"just_count\x18\x02 \x01(\x05R\tjustCount\x12\x14\n" +
 	"\x05combo\x18\x03 \x01(\x05R\x05combo\x12\x1d\n" +
 	"\n" +
-	"luck_point\x18\x04 \x01(\x05R\tluckPoint\"\xad\x01\n" +
+	"luck_point\x18\x04 \x01(\x05R\tluckPoint\x120\n" +
+	"\x14gekisou_mission_type\x18\x05 \x01(\x05R\x12gekisouMissionType\"\xad\x01\n" +
 	"\x10JudgementSummary\x12!\n" +
 	"\fclear_status\x18\x01 \x01(\x05R\vclearStatus\x12\x1d\n" +
 	"\n" +

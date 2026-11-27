@@ -97,6 +97,7 @@ message GekisouSectionResult {
 	int32 just_count = 2;
 	int32 combo = 3;
 	int32 luck_point = 4;
+	int32 gekisou_mission_type = 5;
 }
 
 message JudgementSummary {

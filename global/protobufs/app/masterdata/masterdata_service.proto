@@ -12,6 +12,7 @@ message VersionRequest {
 message VersionResponse {
 	string version = 1;
 	string resource_version = 2;
+	string patch_version = 3;
 }
 
 service MasterdataService {

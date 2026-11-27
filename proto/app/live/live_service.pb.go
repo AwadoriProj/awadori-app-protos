@@ -1346,6 +1346,7 @@ type SkipFreeResponse struct {
 	EventReward         []*entity.LiveEventReward `protobuf:"bytes,2,rep,name=event_reward,json=eventReward,proto3" json:"event_reward,omitempty"`
 	Notification        *entity.Notification      `protobuf:"bytes,3,opt,name=notification,proto3" json:"notification,omitempty"`
 	CampaignDropRewards []*entity.RewardResource  `protobuf:"bytes,4,rep,name=campaign_drop_rewards,json=campaignDropRewards,proto3" json:"campaign_drop_rewards,omitempty"`
+	ScoreRank           int32                     `protobuf:"varint,5,opt,name=score_rank,json=scoreRank,proto3" json:"score_rank,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -1406,6 +1407,13 @@ func (x *SkipFreeResponse) GetCampaignDropRewards() []*entity.RewardResource {
 		return x.CampaignDropRewards
 	}
 	return nil
+}
+
+func (x *SkipFreeResponse) GetScoreRank() int32 {
+	if x != nil {
+		return x.ScoreRank
+	}
+	return 0
 }
 
 type SkipChallengeLiveRequest struct {
@@ -1490,6 +1498,7 @@ type SkipChallengeLiveResponse struct {
 	EventReward         []*entity.LiveEventReward `protobuf:"bytes,2,rep,name=event_reward,json=eventReward,proto3" json:"event_reward,omitempty"`
 	Notification        *entity.Notification      `protobuf:"bytes,3,opt,name=notification,proto3" json:"notification,omitempty"`
 	CampaignDropRewards []*entity.RewardResource  `protobuf:"bytes,4,rep,name=campaign_drop_rewards,json=campaignDropRewards,proto3" json:"campaign_drop_rewards,omitempty"`
+	ScoreRank           int32                     `protobuf:"varint,5,opt,name=score_rank,json=scoreRank,proto3" json:"score_rank,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -1550,6 +1559,13 @@ func (x *SkipChallengeLiveResponse) GetCampaignDropRewards() []*entity.RewardRes
 		return x.CampaignDropRewards
 	}
 	return nil
+}
+
+func (x *SkipChallengeLiveResponse) GetScoreRank() int32 {
+	if x != nil {
+		return x.ScoreRank
+	}
+	return 0
 }
 
 type SkipTryLiveRequest struct {
@@ -1634,6 +1650,7 @@ type SkipTryLiveResponse struct {
 	EventReward         []*entity.LiveEventReward `protobuf:"bytes,2,rep,name=event_reward,json=eventReward,proto3" json:"event_reward,omitempty"`
 	Notification        *entity.Notification      `protobuf:"bytes,3,opt,name=notification,proto3" json:"notification,omitempty"`
 	CampaignDropRewards []*entity.RewardResource  `protobuf:"bytes,4,rep,name=campaign_drop_rewards,json=campaignDropRewards,proto3" json:"campaign_drop_rewards,omitempty"`
+	ScoreRank           int32                     `protobuf:"varint,5,opt,name=score_rank,json=scoreRank,proto3" json:"score_rank,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -1694,6 +1711,13 @@ func (x *SkipTryLiveResponse) GetCampaignDropRewards() []*entity.RewardResource 
 		return x.CampaignDropRewards
 	}
 	return nil
+}
+
+func (x *SkipTryLiveResponse) GetScoreRank() int32 {
+	if x != nil {
+		return x.ScoreRank
+	}
+	return 0
 }
 
 type SaveSettingRequest struct {
@@ -2704,6 +2728,8 @@ type GetArenaLiveResultResponse struct {
 	GekisouRankingEventRewards []*entity.RewardResource         `protobuf:"bytes,14,rep,name=gekisou_ranking_event_rewards,json=gekisouRankingEventRewards,proto3" json:"gekisou_ranking_event_rewards,omitempty"`
 	TryResult                  *entity.TryLiveResult            `protobuf:"bytes,15,opt,name=try_result,json=tryResult,proto3" json:"try_result,omitempty"`
 	Notification               *entity.Notification             `protobuf:"bytes,16,opt,name=notification,proto3" json:"notification,omitempty"`
+	LeaguePointDetail          *entity.ArenaPointChangeDetail   `protobuf:"bytes,17,opt,name=league_point_detail,json=leaguePointDetail,proto3" json:"league_point_detail,omitempty"`
+	MasterPointDetail          *entity.ArenaPointChangeDetail   `protobuf:"bytes,18,opt,name=master_point_detail,json=masterPointDetail,proto3" json:"master_point_detail,omitempty"`
 	unknownFields              protoimpl.UnknownFields
 	sizeCache                  protoimpl.SizeCache
 }
@@ -2850,11 +2876,681 @@ func (x *GetArenaLiveResultResponse) GetNotification() *entity.Notification {
 	return nil
 }
 
+func (x *GetArenaLiveResultResponse) GetLeaguePointDetail() *entity.ArenaPointChangeDetail {
+	if x != nil {
+		return x.LeaguePointDetail
+	}
+	return nil
+}
+
+func (x *GetArenaLiveResultResponse) GetMasterPointDetail() *entity.ArenaPointChangeDetail {
+	if x != nil {
+		return x.MasterPointDetail
+	}
+	return nil
+}
+
+type NotifyBattleLiveFinishedRequest struct {
+	state           protoimpl.MessageState         `protogen:"open.v1"`
+	LiveFinish      *entity.LiveFinish             `protobuf:"bytes,1,opt,name=live_finish,json=liveFinish,proto3" json:"live_finish,omitempty"`
+	PlayerResult    *entity.BattleLivePlayerResult `protobuf:"bytes,2,opt,name=player_result,json=playerResult,proto3" json:"player_result,omitempty"`
+	GekisouRankings []*entity.GekisouRanking       `protobuf:"bytes,3,rep,name=gekisou_rankings,json=gekisouRankings,proto3" json:"gekisou_rankings,omitempty"`
+	PlayerCount     int32                          `protobuf:"varint,4,opt,name=player_count,json=playerCount,proto3" json:"player_count,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *NotifyBattleLiveFinishedRequest) Reset() {
+	*x = NotifyBattleLiveFinishedRequest{}
+	mi := &file_app_live_live_service_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotifyBattleLiveFinishedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotifyBattleLiveFinishedRequest) ProtoMessage() {}
+
+func (x *NotifyBattleLiveFinishedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotifyBattleLiveFinishedRequest.ProtoReflect.Descriptor instead.
+func (*NotifyBattleLiveFinishedRequest) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *NotifyBattleLiveFinishedRequest) GetLiveFinish() *entity.LiveFinish {
+	if x != nil {
+		return x.LiveFinish
+	}
+	return nil
+}
+
+func (x *NotifyBattleLiveFinishedRequest) GetPlayerResult() *entity.BattleLivePlayerResult {
+	if x != nil {
+		return x.PlayerResult
+	}
+	return nil
+}
+
+func (x *NotifyBattleLiveFinishedRequest) GetGekisouRankings() []*entity.GekisouRanking {
+	if x != nil {
+		return x.GekisouRankings
+	}
+	return nil
+}
+
+func (x *NotifyBattleLiveFinishedRequest) GetPlayerCount() int32 {
+	if x != nil {
+		return x.PlayerCount
+	}
+	return 0
+}
+
+type NotifyBattleLiveFinishedResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NotifyBattleLiveFinishedResponse) Reset() {
+	*x = NotifyBattleLiveFinishedResponse{}
+	mi := &file_app_live_live_service_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotifyBattleLiveFinishedResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotifyBattleLiveFinishedResponse) ProtoMessage() {}
+
+func (x *NotifyBattleLiveFinishedResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotifyBattleLiveFinishedResponse.ProtoReflect.Descriptor instead.
+func (*NotifyBattleLiveFinishedResponse) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{46}
+}
+
+type CompleteBattleLiveRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteBattleLiveRequest) Reset() {
+	*x = CompleteBattleLiveRequest{}
+	mi := &file_app_live_live_service_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteBattleLiveRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteBattleLiveRequest) ProtoMessage() {}
+
+func (x *CompleteBattleLiveRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteBattleLiveRequest.ProtoReflect.Descriptor instead.
+func (*CompleteBattleLiveRequest) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{47}
+}
+
+type CompleteBattleLiveResponse struct {
+	state                         protoimpl.MessageState              `protogen:"open.v1"`
+	PlayerResult                  []*entity.BattleLivePlayerResult    `protobuf:"bytes,1,rep,name=player_result,json=playerResult,proto3" json:"player_result,omitempty"`
+	RewardState                   entity.GekisouRankingRewardState    `protobuf:"varint,2,opt,name=reward_state,json=rewardState,proto3,enum=entity.GekisouRankingRewardState" json:"reward_state,omitempty"`
+	RewardId                      []int64                             `protobuf:"varint,3,rep,packed,name=reward_id,json=rewardId,proto3" json:"reward_id,omitempty"`
+	MusicRewards                  []*entity.RewardResource            `protobuf:"bytes,4,rep,name=music_rewards,json=musicRewards,proto3" json:"music_rewards,omitempty"`
+	TotalHighscoreRatingRewardIds []int64                             `protobuf:"varint,5,rep,packed,name=total_highscore_rating_reward_ids,json=totalHighscoreRatingRewardIds,proto3" json:"total_highscore_rating_reward_ids,omitempty"`
+	BandHighscoreRatingRewards    []*entity.BandHighScoreRatingReward `protobuf:"bytes,6,rep,name=band_highscore_rating_rewards,json=bandHighscoreRatingRewards,proto3" json:"band_highscore_rating_rewards,omitempty"`
+	BattleLiveGekisouRewardIds    []int64                             `protobuf:"varint,7,rep,packed,name=battle_live_gekisou_reward_ids,json=battleLiveGekisouRewardIds,proto3" json:"battle_live_gekisou_reward_ids,omitempty"`
+	BattleLiveRewardIds           []int64                             `protobuf:"varint,8,rep,packed,name=battle_live_reward_ids,json=battleLiveRewardIds,proto3" json:"battle_live_reward_ids,omitempty"`
+	EventReward                   []*entity.LiveEventReward           `protobuf:"bytes,9,rep,name=event_reward,json=eventReward,proto3" json:"event_reward,omitempty"`
+	BattleLiveRewards             []*entity.BattleLiveRewardResource  `protobuf:"bytes,10,rep,name=battle_live_rewards,json=battleLiveRewards,proto3" json:"battle_live_rewards,omitempty"`
+	CampaignDropRewards           []*entity.RewardResource            `protobuf:"bytes,11,rep,name=campaign_drop_rewards,json=campaignDropRewards,proto3" json:"campaign_drop_rewards,omitempty"`
+	GekisouRankingEventRank       int32                               `protobuf:"varint,12,opt,name=gekisou_ranking_event_rank,json=gekisouRankingEventRank,proto3" json:"gekisou_ranking_event_rank,omitempty"`
+	GekisouRankingEventRewards    []*entity.RewardResource            `protobuf:"bytes,13,rep,name=gekisou_ranking_event_rewards,json=gekisouRankingEventRewards,proto3" json:"gekisou_ranking_event_rewards,omitempty"`
+	TryResult                     *entity.TryLiveResult               `protobuf:"bytes,14,opt,name=try_result,json=tryResult,proto3" json:"try_result,omitempty"`
+	Notification                  *entity.Notification                `protobuf:"bytes,15,opt,name=notification,proto3" json:"notification,omitempty"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *CompleteBattleLiveResponse) Reset() {
+	*x = CompleteBattleLiveResponse{}
+	mi := &file_app_live_live_service_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteBattleLiveResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteBattleLiveResponse) ProtoMessage() {}
+
+func (x *CompleteBattleLiveResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteBattleLiveResponse.ProtoReflect.Descriptor instead.
+func (*CompleteBattleLiveResponse) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *CompleteBattleLiveResponse) GetPlayerResult() []*entity.BattleLivePlayerResult {
+	if x != nil {
+		return x.PlayerResult
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetRewardState() entity.GekisouRankingRewardState {
+	if x != nil {
+		return x.RewardState
+	}
+	return entity.GekisouRankingRewardState(0)
+}
+
+func (x *CompleteBattleLiveResponse) GetRewardId() []int64 {
+	if x != nil {
+		return x.RewardId
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetMusicRewards() []*entity.RewardResource {
+	if x != nil {
+		return x.MusicRewards
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetTotalHighscoreRatingRewardIds() []int64 {
+	if x != nil {
+		return x.TotalHighscoreRatingRewardIds
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetBandHighscoreRatingRewards() []*entity.BandHighScoreRatingReward {
+	if x != nil {
+		return x.BandHighscoreRatingRewards
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetBattleLiveGekisouRewardIds() []int64 {
+	if x != nil {
+		return x.BattleLiveGekisouRewardIds
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetBattleLiveRewardIds() []int64 {
+	if x != nil {
+		return x.BattleLiveRewardIds
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetEventReward() []*entity.LiveEventReward {
+	if x != nil {
+		return x.EventReward
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetBattleLiveRewards() []*entity.BattleLiveRewardResource {
+	if x != nil {
+		return x.BattleLiveRewards
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetCampaignDropRewards() []*entity.RewardResource {
+	if x != nil {
+		return x.CampaignDropRewards
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetGekisouRankingEventRank() int32 {
+	if x != nil {
+		return x.GekisouRankingEventRank
+	}
+	return 0
+}
+
+func (x *CompleteBattleLiveResponse) GetGekisouRankingEventRewards() []*entity.RewardResource {
+	if x != nil {
+		return x.GekisouRankingEventRewards
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetTryResult() *entity.TryLiveResult {
+	if x != nil {
+		return x.TryResult
+	}
+	return nil
+}
+
+func (x *CompleteBattleLiveResponse) GetNotification() *entity.Notification {
+	if x != nil {
+		return x.Notification
+	}
+	return nil
+}
+
+type NotifyArenaLiveFinishedRequest struct {
+	state           protoimpl.MessageState         `protogen:"open.v1"`
+	ArenaSeasonId   int64                          `protobuf:"varint,1,opt,name=arena_season_id,json=arenaSeasonId,proto3" json:"arena_season_id,omitempty"`
+	LiveFinish      *entity.LiveFinish             `protobuf:"bytes,2,opt,name=live_finish,json=liveFinish,proto3" json:"live_finish,omitempty"`
+	PlayerResult    *entity.BattleLivePlayerResult `protobuf:"bytes,3,opt,name=player_result,json=playerResult,proto3" json:"player_result,omitempty"`
+	GekisouRankings []*entity.GekisouRanking       `protobuf:"bytes,4,rep,name=gekisou_rankings,json=gekisouRankings,proto3" json:"gekisou_rankings,omitempty"`
+	PlayerCount     int32                          `protobuf:"varint,5,opt,name=player_count,json=playerCount,proto3" json:"player_count,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *NotifyArenaLiveFinishedRequest) Reset() {
+	*x = NotifyArenaLiveFinishedRequest{}
+	mi := &file_app_live_live_service_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotifyArenaLiveFinishedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotifyArenaLiveFinishedRequest) ProtoMessage() {}
+
+func (x *NotifyArenaLiveFinishedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotifyArenaLiveFinishedRequest.ProtoReflect.Descriptor instead.
+func (*NotifyArenaLiveFinishedRequest) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *NotifyArenaLiveFinishedRequest) GetArenaSeasonId() int64 {
+	if x != nil {
+		return x.ArenaSeasonId
+	}
+	return 0
+}
+
+func (x *NotifyArenaLiveFinishedRequest) GetLiveFinish() *entity.LiveFinish {
+	if x != nil {
+		return x.LiveFinish
+	}
+	return nil
+}
+
+func (x *NotifyArenaLiveFinishedRequest) GetPlayerResult() *entity.BattleLivePlayerResult {
+	if x != nil {
+		return x.PlayerResult
+	}
+	return nil
+}
+
+func (x *NotifyArenaLiveFinishedRequest) GetGekisouRankings() []*entity.GekisouRanking {
+	if x != nil {
+		return x.GekisouRankings
+	}
+	return nil
+}
+
+func (x *NotifyArenaLiveFinishedRequest) GetPlayerCount() int32 {
+	if x != nil {
+		return x.PlayerCount
+	}
+	return 0
+}
+
+type NotifyArenaLiveFinishedResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NotifyArenaLiveFinishedResponse) Reset() {
+	*x = NotifyArenaLiveFinishedResponse{}
+	mi := &file_app_live_live_service_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotifyArenaLiveFinishedResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotifyArenaLiveFinishedResponse) ProtoMessage() {}
+
+func (x *NotifyArenaLiveFinishedResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotifyArenaLiveFinishedResponse.ProtoReflect.Descriptor instead.
+func (*NotifyArenaLiveFinishedResponse) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{50}
+}
+
+type CompleteArenaLiveRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ArenaSeasonId int64                  `protobuf:"varint,1,opt,name=arena_season_id,json=arenaSeasonId,proto3" json:"arena_season_id,omitempty"`
+	ArenaLeagueId int64                  `protobuf:"varint,2,opt,name=arena_league_id,json=arenaLeagueId,proto3" json:"arena_league_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteArenaLiveRequest) Reset() {
+	*x = CompleteArenaLiveRequest{}
+	mi := &file_app_live_live_service_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteArenaLiveRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteArenaLiveRequest) ProtoMessage() {}
+
+func (x *CompleteArenaLiveRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteArenaLiveRequest.ProtoReflect.Descriptor instead.
+func (*CompleteArenaLiveRequest) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *CompleteArenaLiveRequest) GetArenaSeasonId() int64 {
+	if x != nil {
+		return x.ArenaSeasonId
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveRequest) GetArenaLeagueId() int64 {
+	if x != nil {
+		return x.ArenaLeagueId
+	}
+	return 0
+}
+
+type CompleteArenaLiveResponse struct {
+	state                      protoimpl.MessageState           `protogen:"open.v1"`
+	PlayerResult               []*entity.BattleLivePlayerResult `protobuf:"bytes,1,rep,name=player_result,json=playerResult,proto3" json:"player_result,omitempty"`
+	RewardState                entity.GekisouRankingRewardState `protobuf:"varint,2,opt,name=reward_state,json=rewardState,proto3,enum=entity.GekisouRankingRewardState" json:"reward_state,omitempty"`
+	RewardId                   []int64                          `protobuf:"varint,3,rep,packed,name=reward_id,json=rewardId,proto3" json:"reward_id,omitempty"`
+	MusicRewards               []*entity.RewardResource         `protobuf:"bytes,4,rep,name=music_rewards,json=musicRewards,proto3" json:"music_rewards,omitempty"`
+	ArenaLiveGekisouRewardIds  []int64                          `protobuf:"varint,5,rep,packed,name=arena_live_gekisou_reward_ids,json=arenaLiveGekisouRewardIds,proto3" json:"arena_live_gekisou_reward_ids,omitempty"`
+	ArenaPromotionRewardIds    []int64                          `protobuf:"varint,6,rep,packed,name=arena_promotion_reward_ids,json=arenaPromotionRewardIds,proto3" json:"arena_promotion_reward_ids,omitempty"`
+	ArenaLiveRewardIds         []int64                          `protobuf:"varint,7,rep,packed,name=arena_live_reward_ids,json=arenaLiveRewardIds,proto3" json:"arena_live_reward_ids,omitempty"`
+	ArenaDailyReward           int64                            `protobuf:"varint,8,opt,name=arena_daily_reward,json=arenaDailyReward,proto3" json:"arena_daily_reward,omitempty"`
+	CurrentLeaguePoint         int64                            `protobuf:"varint,9,opt,name=current_league_point,json=currentLeaguePoint,proto3" json:"current_league_point,omitempty"`
+	DiffLeaguePoint            int64                            `protobuf:"varint,10,opt,name=diff_league_point,json=diffLeaguePoint,proto3" json:"diff_league_point,omitempty"`
+	CurrentMasterPoint         int64                            `protobuf:"varint,11,opt,name=current_master_point,json=currentMasterPoint,proto3" json:"current_master_point,omitempty"`
+	DiffMasterPoint            int64                            `protobuf:"varint,12,opt,name=diff_master_point,json=diffMasterPoint,proto3" json:"diff_master_point,omitempty"`
+	EventReward                []*entity.LiveEventReward        `protobuf:"bytes,13,rep,name=event_reward,json=eventReward,proto3" json:"event_reward,omitempty"`
+	CampaignDropRewards        []*entity.RewardResource         `protobuf:"bytes,14,rep,name=campaign_drop_rewards,json=campaignDropRewards,proto3" json:"campaign_drop_rewards,omitempty"`
+	GekisouRankingEventRank    int32                            `protobuf:"varint,15,opt,name=gekisou_ranking_event_rank,json=gekisouRankingEventRank,proto3" json:"gekisou_ranking_event_rank,omitempty"`
+	GekisouRankingEventRewards []*entity.RewardResource         `protobuf:"bytes,16,rep,name=gekisou_ranking_event_rewards,json=gekisouRankingEventRewards,proto3" json:"gekisou_ranking_event_rewards,omitempty"`
+	TryResult                  *entity.TryLiveResult            `protobuf:"bytes,17,opt,name=try_result,json=tryResult,proto3" json:"try_result,omitempty"`
+	Notification               *entity.Notification             `protobuf:"bytes,18,opt,name=notification,proto3" json:"notification,omitempty"`
+	LeaguePointDetail          *entity.ArenaPointChangeDetail   `protobuf:"bytes,19,opt,name=league_point_detail,json=leaguePointDetail,proto3" json:"league_point_detail,omitempty"`
+	MasterPointDetail          *entity.ArenaPointChangeDetail   `protobuf:"bytes,20,opt,name=master_point_detail,json=masterPointDetail,proto3" json:"master_point_detail,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *CompleteArenaLiveResponse) Reset() {
+	*x = CompleteArenaLiveResponse{}
+	mi := &file_app_live_live_service_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteArenaLiveResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteArenaLiveResponse) ProtoMessage() {}
+
+func (x *CompleteArenaLiveResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_app_live_live_service_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteArenaLiveResponse.ProtoReflect.Descriptor instead.
+func (*CompleteArenaLiveResponse) Descriptor() ([]byte, []int) {
+	return file_app_live_live_service_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *CompleteArenaLiveResponse) GetPlayerResult() []*entity.BattleLivePlayerResult {
+	if x != nil {
+		return x.PlayerResult
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetRewardState() entity.GekisouRankingRewardState {
+	if x != nil {
+		return x.RewardState
+	}
+	return entity.GekisouRankingRewardState(0)
+}
+
+func (x *CompleteArenaLiveResponse) GetRewardId() []int64 {
+	if x != nil {
+		return x.RewardId
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetMusicRewards() []*entity.RewardResource {
+	if x != nil {
+		return x.MusicRewards
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetArenaLiveGekisouRewardIds() []int64 {
+	if x != nil {
+		return x.ArenaLiveGekisouRewardIds
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetArenaPromotionRewardIds() []int64 {
+	if x != nil {
+		return x.ArenaPromotionRewardIds
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetArenaLiveRewardIds() []int64 {
+	if x != nil {
+		return x.ArenaLiveRewardIds
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetArenaDailyReward() int64 {
+	if x != nil {
+		return x.ArenaDailyReward
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveResponse) GetCurrentLeaguePoint() int64 {
+	if x != nil {
+		return x.CurrentLeaguePoint
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveResponse) GetDiffLeaguePoint() int64 {
+	if x != nil {
+		return x.DiffLeaguePoint
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveResponse) GetCurrentMasterPoint() int64 {
+	if x != nil {
+		return x.CurrentMasterPoint
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveResponse) GetDiffMasterPoint() int64 {
+	if x != nil {
+		return x.DiffMasterPoint
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveResponse) GetEventReward() []*entity.LiveEventReward {
+	if x != nil {
+		return x.EventReward
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetCampaignDropRewards() []*entity.RewardResource {
+	if x != nil {
+		return x.CampaignDropRewards
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetGekisouRankingEventRank() int32 {
+	if x != nil {
+		return x.GekisouRankingEventRank
+	}
+	return 0
+}
+
+func (x *CompleteArenaLiveResponse) GetGekisouRankingEventRewards() []*entity.RewardResource {
+	if x != nil {
+		return x.GekisouRankingEventRewards
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetTryResult() *entity.TryLiveResult {
+	if x != nil {
+		return x.TryResult
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetNotification() *entity.Notification {
+	if x != nil {
+		return x.Notification
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetLeaguePointDetail() *entity.ArenaPointChangeDetail {
+	if x != nil {
+		return x.LeaguePointDetail
+	}
+	return nil
+}
+
+func (x *CompleteArenaLiveResponse) GetMasterPointDetail() *entity.ArenaPointChangeDetail {
+	if x != nil {
+		return x.MasterPointDetail
+	}
+	return nil
+}
+
 var File_app_live_live_service_proto protoreflect.FileDescriptor
 
 const file_app_live_live_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1bapp/live/live_service.proto\x12\bapp.live\x1a\x12entity/event.proto\x1a\x11entity/live.proto\x1a*entity/method_options/method_options.proto\x1a\x19entity/notification.proto\x1a\x13entity/reward.proto\x1a\x1bgoogle/protobuf/empty.proto\"|\n" +
+	"\x1bapp/live/live_service.proto\x12\bapp.live\x1a\x12entity/arena.proto\x1a\x12entity/event.proto\x1a\x11entity/live.proto\x1a*entity/method_options/method_options.proto\x1a\x19entity/notification.proto\x1a\x13entity/reward.proto\x1a\x1bgoogle/protobuf/empty.proto\"|\n" +
 	"\x10StartFreeRequest\x12\x19\n" +
 	"\bmusic_id\x18\x01 \x01(\x03R\amusicId\x12\x1e\n" +
 	"\n" +
@@ -2970,12 +3666,14 @@ const file_app_live_live_service_proto_rawDesc = "" +
 	"difficulty\x12\x14\n" +
 	"\x05boost\x18\x03 \x01(\x05R\x05boost\x12\x17\n" +
 	"\adeck_id\x18\x04 \x01(\x05R\x06deckId\x127\n" +
-	"\x18current_deck_total_power\x18\x05 \x01(\x05R\x15currentDeckTotalPower\"\xf1\x01\n" +
+	"\x18current_deck_total_power\x18\x05 \x01(\x05R\x15currentDeckTotalPower\"\x90\x02\n" +
 	"\x10SkipFreeResponse\x12\x1b\n" +
 	"\treward_id\x18\x01 \x03(\x03R\brewardId\x12:\n" +
 	"\fevent_reward\x18\x02 \x03(\v2\x17.entity.LiveEventRewardR\veventReward\x128\n" +
 	"\fnotification\x18\x03 \x01(\v2\x14.entity.NotificationR\fnotification\x12J\n" +
-	"\x15campaign_drop_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\"\xf2\x01\n" +
+	"\x15campaign_drop_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\x12\x1d\n" +
+	"\n" +
+	"score_rank\x18\x05 \x01(\x05R\tscoreRank\"\xf2\x01\n" +
 	"\x18SkipChallengeLiveRequest\x12,\n" +
 	"\x12challenge_music_id\x18\x01 \x01(\x03R\x10challengeMusicId\x12\x1e\n" +
 	"\n" +
@@ -2983,12 +3681,14 @@ const file_app_live_live_service_proto_rawDesc = "" +
 	"difficulty\x126\n" +
 	"\x17consume_challenge_point\x18\x03 \x01(\x05R\x15consumeChallengePoint\x12\x17\n" +
 	"\adeck_id\x18\x04 \x01(\x05R\x06deckId\x127\n" +
-	"\x18current_deck_total_power\x18\x05 \x01(\x05R\x15currentDeckTotalPower\"\xfa\x01\n" +
+	"\x18current_deck_total_power\x18\x05 \x01(\x05R\x15currentDeckTotalPower\"\x99\x02\n" +
 	"\x19SkipChallengeLiveResponse\x12\x1b\n" +
 	"\treward_id\x18\x01 \x03(\x03R\brewardId\x12:\n" +
 	"\fevent_reward\x18\x02 \x03(\v2\x17.entity.LiveEventRewardR\veventReward\x128\n" +
 	"\fnotification\x18\x03 \x01(\v2\x14.entity.NotificationR\fnotification\x12J\n" +
-	"\x15campaign_drop_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\"\xbe\x01\n" +
+	"\x15campaign_drop_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\x12\x1d\n" +
+	"\n" +
+	"score_rank\x18\x05 \x01(\x05R\tscoreRank\"\xbe\x01\n" +
 	"\x12SkipTryLiveRequest\x12 \n" +
 	"\ftry_music_id\x18\x01 \x01(\x03R\n" +
 	"tryMusicId\x12\x1e\n" +
@@ -2997,12 +3697,14 @@ const file_app_live_live_service_proto_rawDesc = "" +
 	"difficulty\x12\x14\n" +
 	"\x05boost\x18\x03 \x01(\x05R\x05boost\x12\x17\n" +
 	"\adeck_id\x18\x04 \x01(\x05R\x06deckId\x127\n" +
-	"\x18current_deck_total_power\x18\x05 \x01(\x05R\x15currentDeckTotalPower\"\xf4\x01\n" +
+	"\x18current_deck_total_power\x18\x05 \x01(\x05R\x15currentDeckTotalPower\"\x93\x02\n" +
 	"\x13SkipTryLiveResponse\x12\x1b\n" +
 	"\treward_id\x18\x01 \x03(\x03R\brewardId\x12:\n" +
 	"\fevent_reward\x18\x02 \x03(\v2\x17.entity.LiveEventRewardR\veventReward\x128\n" +
 	"\fnotification\x18\x03 \x01(\v2\x14.entity.NotificationR\fnotification\x12J\n" +
-	"\x15campaign_drop_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\"5\n" +
+	"\x15campaign_drop_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\x12\x1d\n" +
+	"\n" +
+	"score_rank\x18\x05 \x01(\x05R\tscoreRank\"5\n" +
 	"\x12SaveSettingRequest\x12\x1f\n" +
 	"\vsetting_all\x18\x01 \x01(\fR\n" +
 	"settingAll\"\x15\n" +
@@ -3059,7 +3761,7 @@ const file_app_live_live_service_proto_rawDesc = "" +
 	"\x19GetArenaLiveResultRequest\x12&\n" +
 	"\x0farena_season_id\x18\x01 \x01(\x03R\rarenaSeasonId\x12(\n" +
 	"\x0earena_music_id\x18\x02 \x01(\x03B\x02\x18\x01R\farenaMusicId\x12&\n" +
-	"\x0farena_league_id\x18\x03 \x01(\x03R\rarenaLeagueId\"\xd3\a\n" +
+	"\x0farena_league_id\x18\x03 \x01(\x03R\rarenaLeagueId\"\xf3\b\n" +
 	"\x1aGetArenaLiveResultResponse\x12C\n" +
 	"\rplayer_result\x18\x01 \x03(\v2\x1e.entity.BattleLivePlayerResultR\fplayerResult\x12@\n" +
 	"\x1darena_live_gekisou_reward_ids\x18\x02 \x03(\x03R\x19arenaLiveGekisouRewardIds\x12D\n" +
@@ -3078,7 +3780,69 @@ const file_app_live_live_service_proto_rawDesc = "" +
 	"\x1dgekisou_ranking_event_rewards\x18\x0e \x03(\v2\x16.entity.RewardResourceR\x1agekisouRankingEventRewards\x124\n" +
 	"\n" +
 	"try_result\x18\x0f \x01(\v2\x15.entity.TryLiveResultR\ttryResult\x128\n" +
-	"\fnotification\x18\x10 \x01(\v2\x14.entity.NotificationR\fnotification2\xd0\x11\n" +
+	"\fnotification\x18\x10 \x01(\v2\x14.entity.NotificationR\fnotification\x12N\n" +
+	"\x13league_point_detail\x18\x11 \x01(\v2\x1e.entity.ArenaPointChangeDetailR\x11leaguePointDetail\x12N\n" +
+	"\x13master_point_detail\x18\x12 \x01(\v2\x1e.entity.ArenaPointChangeDetailR\x11masterPointDetail\"\x81\x02\n" +
+	"\x1fNotifyBattleLiveFinishedRequest\x123\n" +
+	"\vlive_finish\x18\x01 \x01(\v2\x12.entity.LiveFinishR\n" +
+	"liveFinish\x12C\n" +
+	"\rplayer_result\x18\x02 \x01(\v2\x1e.entity.BattleLivePlayerResultR\fplayerResult\x12A\n" +
+	"\x10gekisou_rankings\x18\x03 \x03(\v2\x16.entity.GekisouRankingR\x0fgekisouRankings\x12!\n" +
+	"\fplayer_count\x18\x04 \x01(\x05R\vplayerCount\"\"\n" +
+	" NotifyBattleLiveFinishedResponse\"\x1b\n" +
+	"\x19CompleteBattleLiveRequest\"\x8c\b\n" +
+	"\x1aCompleteBattleLiveResponse\x12C\n" +
+	"\rplayer_result\x18\x01 \x03(\v2\x1e.entity.BattleLivePlayerResultR\fplayerResult\x12D\n" +
+	"\freward_state\x18\x02 \x01(\x0e2!.entity.GekisouRankingRewardStateR\vrewardState\x12\x1b\n" +
+	"\treward_id\x18\x03 \x03(\x03R\brewardId\x12;\n" +
+	"\rmusic_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\fmusicRewards\x12H\n" +
+	"!total_highscore_rating_reward_ids\x18\x05 \x03(\x03R\x1dtotalHighscoreRatingRewardIds\x12d\n" +
+	"\x1dband_highscore_rating_rewards\x18\x06 \x03(\v2!.entity.BandHighScoreRatingRewardR\x1abandHighscoreRatingRewards\x12B\n" +
+	"\x1ebattle_live_gekisou_reward_ids\x18\a \x03(\x03R\x1abattleLiveGekisouRewardIds\x123\n" +
+	"\x16battle_live_reward_ids\x18\b \x03(\x03R\x13battleLiveRewardIds\x12:\n" +
+	"\fevent_reward\x18\t \x03(\v2\x17.entity.LiveEventRewardR\veventReward\x12P\n" +
+	"\x13battle_live_rewards\x18\n" +
+	" \x03(\v2 .entity.BattleLiveRewardResourceR\x11battleLiveRewards\x12J\n" +
+	"\x15campaign_drop_rewards\x18\v \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\x12;\n" +
+	"\x1agekisou_ranking_event_rank\x18\f \x01(\x05R\x17gekisouRankingEventRank\x12Y\n" +
+	"\x1dgekisou_ranking_event_rewards\x18\r \x03(\v2\x16.entity.RewardResourceR\x1agekisouRankingEventRewards\x124\n" +
+	"\n" +
+	"try_result\x18\x0e \x01(\v2\x15.entity.TryLiveResultR\ttryResult\x128\n" +
+	"\fnotification\x18\x0f \x01(\v2\x14.entity.NotificationR\fnotification\"\xa8\x02\n" +
+	"\x1eNotifyArenaLiveFinishedRequest\x12&\n" +
+	"\x0farena_season_id\x18\x01 \x01(\x03R\rarenaSeasonId\x123\n" +
+	"\vlive_finish\x18\x02 \x01(\v2\x12.entity.LiveFinishR\n" +
+	"liveFinish\x12C\n" +
+	"\rplayer_result\x18\x03 \x01(\v2\x1e.entity.BattleLivePlayerResultR\fplayerResult\x12A\n" +
+	"\x10gekisou_rankings\x18\x04 \x03(\v2\x16.entity.GekisouRankingR\x0fgekisouRankings\x12!\n" +
+	"\fplayer_count\x18\x05 \x01(\x05R\vplayerCount\"!\n" +
+	"\x1fNotifyArenaLiveFinishedResponse\"j\n" +
+	"\x18CompleteArenaLiveRequest\x12&\n" +
+	"\x0farena_season_id\x18\x01 \x01(\x03R\rarenaSeasonId\x12&\n" +
+	"\x0farena_league_id\x18\x02 \x01(\x03R\rarenaLeagueId\"\xcc\t\n" +
+	"\x19CompleteArenaLiveResponse\x12C\n" +
+	"\rplayer_result\x18\x01 \x03(\v2\x1e.entity.BattleLivePlayerResultR\fplayerResult\x12D\n" +
+	"\freward_state\x18\x02 \x01(\x0e2!.entity.GekisouRankingRewardStateR\vrewardState\x12\x1b\n" +
+	"\treward_id\x18\x03 \x03(\x03R\brewardId\x12;\n" +
+	"\rmusic_rewards\x18\x04 \x03(\v2\x16.entity.RewardResourceR\fmusicRewards\x12@\n" +
+	"\x1darena_live_gekisou_reward_ids\x18\x05 \x03(\x03R\x19arenaLiveGekisouRewardIds\x12;\n" +
+	"\x1aarena_promotion_reward_ids\x18\x06 \x03(\x03R\x17arenaPromotionRewardIds\x121\n" +
+	"\x15arena_live_reward_ids\x18\a \x03(\x03R\x12arenaLiveRewardIds\x12,\n" +
+	"\x12arena_daily_reward\x18\b \x01(\x03R\x10arenaDailyReward\x120\n" +
+	"\x14current_league_point\x18\t \x01(\x03R\x12currentLeaguePoint\x12*\n" +
+	"\x11diff_league_point\x18\n" +
+	" \x01(\x03R\x0fdiffLeaguePoint\x120\n" +
+	"\x14current_master_point\x18\v \x01(\x03R\x12currentMasterPoint\x12*\n" +
+	"\x11diff_master_point\x18\f \x01(\x03R\x0fdiffMasterPoint\x12:\n" +
+	"\fevent_reward\x18\r \x03(\v2\x17.entity.LiveEventRewardR\veventReward\x12J\n" +
+	"\x15campaign_drop_rewards\x18\x0e \x03(\v2\x16.entity.RewardResourceR\x13campaignDropRewards\x12;\n" +
+	"\x1agekisou_ranking_event_rank\x18\x0f \x01(\x05R\x17gekisouRankingEventRank\x12Y\n" +
+	"\x1dgekisou_ranking_event_rewards\x18\x10 \x03(\v2\x16.entity.RewardResourceR\x1agekisouRankingEventRewards\x124\n" +
+	"\n" +
+	"try_result\x18\x11 \x01(\v2\x15.entity.TryLiveResultR\ttryResult\x128\n" +
+	"\fnotification\x18\x12 \x01(\v2\x14.entity.NotificationR\fnotification\x12N\n" +
+	"\x13league_point_detail\x18\x13 \x01(\v2\x1e.entity.ArenaPointChangeDetailR\x11leaguePointDetail\x12N\n" +
+	"\x13master_point_detail\x18\x14 \x01(\v2\x1e.entity.ArenaPointChangeDetailR\x11masterPointDetail2\xf2\x14\n" +
 	"\vLiveService\x12L\n" +
 	"\tStartFree\x12\x1a.app.live.StartFreeRequest\x1a\x1b.app.live.StartFreeResponse\"\x06\x92\xb5\x18\x02H\x01\x12G\n" +
 	"\n" +
@@ -3104,7 +3868,11 @@ const file_app_live_live_service_proto_rawDesc = "" +
 	"\x1aRemoveBattleLiveInvitation\x12+.app.live.RemoveBattleLiveInvitationRequest\x1a\x16.google.protobuf.Empty\x12[\n" +
 	"\x0eStartArenaLive\x12\x1f.app.live.StartArenaLiveRequest\x1a .app.live.StartArenaLiveResponse\"\x06\x92\xb5\x18\x02 \x01\x12V\n" +
 	"\x0fFinishArenaLive\x12 .app.live.FinishArenaLiveRequest\x1a!.app.live.FinishArenaLiveResponse\x12_\n" +
-	"\x12GetArenaLiveResult\x12#.app.live.GetArenaLiveResultRequest\x1a$.app.live.GetArenaLiveResultResponseB\x14\xaa\x02\x11App.Protobuf.Liveb\x06proto3"
+	"\x12GetArenaLiveResult\x12#.app.live.GetArenaLiveResultRequest\x1a$.app.live.GetArenaLiveResultResponse\x12q\n" +
+	"\x18NotifyBattleLiveFinished\x12).app.live.NotifyBattleLiveFinishedRequest\x1a*.app.live.NotifyBattleLiveFinishedResponse\x12_\n" +
+	"\x12CompleteBattleLive\x12#.app.live.CompleteBattleLiveRequest\x1a$.app.live.CompleteBattleLiveResponse\x12n\n" +
+	"\x17NotifyArenaLiveFinished\x12(.app.live.NotifyArenaLiveFinishedRequest\x1a).app.live.NotifyArenaLiveFinishedResponse\x12\\\n" +
+	"\x11CompleteArenaLive\x12\".app.live.CompleteArenaLiveRequest\x1a#.app.live.CompleteArenaLiveResponseB\x14\xaa\x02\x11App.Protobuf.Liveb\x06proto3"
 
 var (
 	file_app_live_live_service_proto_rawDescOnce sync.Once
@@ -3118,7 +3886,7 @@ func file_app_live_live_service_proto_rawDescGZIP() []byte {
 	return file_app_live_live_service_proto_rawDescData
 }
 
-var file_app_live_live_service_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
+var file_app_live_live_service_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
 var file_app_live_live_service_proto_goTypes = []any{
 	(*StartFreeRequest)(nil),                    // 0: app.live.StartFreeRequest
 	(*StartFreeResponse)(nil),                   // 1: app.live.StartFreeResponse
@@ -3165,133 +3933,178 @@ var file_app_live_live_service_proto_goTypes = []any{
 	(*FinishArenaLiveResponse)(nil),             // 42: app.live.FinishArenaLiveResponse
 	(*GetArenaLiveResultRequest)(nil),           // 43: app.live.GetArenaLiveResultRequest
 	(*GetArenaLiveResultResponse)(nil),          // 44: app.live.GetArenaLiveResultResponse
-	(*entity.LiveFinish)(nil),                   // 45: entity.LiveFinish
-	(*entity.LiveEventReward)(nil),              // 46: entity.LiveEventReward
-	(*entity.BandHighScoreRatingReward)(nil),    // 47: entity.BandHighScoreRatingReward
-	(*entity.RewardResource)(nil),               // 48: entity.RewardResource
-	(*entity.Notification)(nil),                 // 49: entity.Notification
-	(*entity.TryLiveResult)(nil),                // 50: entity.TryLiveResult
-	(*entity.BattleLivePlayerResult)(nil),       // 51: entity.BattleLivePlayerResult
-	(*entity.GekisouRanking)(nil),               // 52: entity.GekisouRanking
-	(entity.GekisouRankingRewardState)(0),       // 53: entity.GekisouRankingRewardState
-	(*entity.BattleLiveRewardResource)(nil),     // 54: entity.BattleLiveRewardResource
-	(*entity.BattleLiveInvitation)(nil),         // 55: entity.BattleLiveInvitation
-	(*emptypb.Empty)(nil),                       // 56: google.protobuf.Empty
+	(*NotifyBattleLiveFinishedRequest)(nil),     // 45: app.live.NotifyBattleLiveFinishedRequest
+	(*NotifyBattleLiveFinishedResponse)(nil),    // 46: app.live.NotifyBattleLiveFinishedResponse
+	(*CompleteBattleLiveRequest)(nil),           // 47: app.live.CompleteBattleLiveRequest
+	(*CompleteBattleLiveResponse)(nil),          // 48: app.live.CompleteBattleLiveResponse
+	(*NotifyArenaLiveFinishedRequest)(nil),      // 49: app.live.NotifyArenaLiveFinishedRequest
+	(*NotifyArenaLiveFinishedResponse)(nil),     // 50: app.live.NotifyArenaLiveFinishedResponse
+	(*CompleteArenaLiveRequest)(nil),            // 51: app.live.CompleteArenaLiveRequest
+	(*CompleteArenaLiveResponse)(nil),           // 52: app.live.CompleteArenaLiveResponse
+	(*entity.LiveFinish)(nil),                   // 53: entity.LiveFinish
+	(*entity.LiveEventReward)(nil),              // 54: entity.LiveEventReward
+	(*entity.BandHighScoreRatingReward)(nil),    // 55: entity.BandHighScoreRatingReward
+	(*entity.RewardResource)(nil),               // 56: entity.RewardResource
+	(*entity.Notification)(nil),                 // 57: entity.Notification
+	(*entity.TryLiveResult)(nil),                // 58: entity.TryLiveResult
+	(*entity.BattleLivePlayerResult)(nil),       // 59: entity.BattleLivePlayerResult
+	(*entity.GekisouRanking)(nil),               // 60: entity.GekisouRanking
+	(entity.GekisouRankingRewardState)(0),       // 61: entity.GekisouRankingRewardState
+	(*entity.BattleLiveRewardResource)(nil),     // 62: entity.BattleLiveRewardResource
+	(*entity.BattleLiveInvitation)(nil),         // 63: entity.BattleLiveInvitation
+	(*entity.ArenaPointChangeDetail)(nil),       // 64: entity.ArenaPointChangeDetail
+	(*emptypb.Empty)(nil),                       // 65: google.protobuf.Empty
 }
 var file_app_live_live_service_proto_depIdxs = []int32{
-	45, // 0: app.live.FinishFreeRequest.live_finish:type_name -> entity.LiveFinish
-	46, // 1: app.live.FinishFreeResponse.event_reward:type_name -> entity.LiveEventReward
-	47, // 2: app.live.FinishFreeResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
-	48, // 3: app.live.FinishFreeResponse.music_rewards:type_name -> entity.RewardResource
-	49, // 4: app.live.FinishFreeResponse.notification:type_name -> entity.Notification
-	48, // 5: app.live.FinishFreeResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	50, // 6: app.live.FinishFreeResponse.try_result:type_name -> entity.TryLiveResult
-	45, // 7: app.live.FinishChallengeLiveRequest.live_finish:type_name -> entity.LiveFinish
-	46, // 8: app.live.FinishChallengeLiveResponse.event_reward:type_name -> entity.LiveEventReward
-	47, // 9: app.live.FinishChallengeLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
-	48, // 10: app.live.FinishChallengeLiveResponse.music_rewards:type_name -> entity.RewardResource
-	49, // 11: app.live.FinishChallengeLiveResponse.notification:type_name -> entity.Notification
-	48, // 12: app.live.FinishChallengeLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	45, // 13: app.live.FinishTryLiveRequest.live_finish:type_name -> entity.LiveFinish
-	46, // 14: app.live.FinishTryLiveResponse.event_reward:type_name -> entity.LiveEventReward
-	47, // 15: app.live.FinishTryLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
-	48, // 16: app.live.FinishTryLiveResponse.music_rewards:type_name -> entity.RewardResource
-	49, // 17: app.live.FinishTryLiveResponse.notification:type_name -> entity.Notification
-	48, // 18: app.live.FinishTryLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	50, // 19: app.live.FinishTryLiveResponse.try_result:type_name -> entity.TryLiveResult
-	45, // 20: app.live.FinishBattleLiveRequest.live_finish:type_name -> entity.LiveFinish
-	51, // 21: app.live.FinishBattleLiveRequest.player_result:type_name -> entity.BattleLivePlayerResult
-	52, // 22: app.live.FinishBattleLiveRequest.gekisou_rankings:type_name -> entity.GekisouRanking
-	46, // 23: app.live.FinishBattleLiveResponse.event_reward:type_name -> entity.LiveEventReward
-	48, // 24: app.live.FinishBattleLiveResponse.music_rewards:type_name -> entity.RewardResource
-	49, // 25: app.live.FinishBattleLiveResponse.notification:type_name -> entity.Notification
-	47, // 26: app.live.FinishBattleLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
-	51, // 27: app.live.GetBattleLiveResultResponse.player_result:type_name -> entity.BattleLivePlayerResult
-	53, // 28: app.live.GetBattleLiveResultResponse.reward_state:type_name -> entity.GekisouRankingRewardState
-	46, // 29: app.live.GetBattleLiveResultResponse.event_reward:type_name -> entity.LiveEventReward
-	49, // 30: app.live.GetBattleLiveResultResponse.notification:type_name -> entity.Notification
-	54, // 31: app.live.GetBattleLiveResultResponse.battle_live_rewards:type_name -> entity.BattleLiveRewardResource
-	48, // 32: app.live.GetBattleLiveResultResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	48, // 33: app.live.GetBattleLiveResultResponse.gekisou_ranking_event_rewards:type_name -> entity.RewardResource
-	50, // 34: app.live.GetBattleLiveResultResponse.try_result:type_name -> entity.TryLiveResult
-	46, // 35: app.live.SkipFreeResponse.event_reward:type_name -> entity.LiveEventReward
-	49, // 36: app.live.SkipFreeResponse.notification:type_name -> entity.Notification
-	48, // 37: app.live.SkipFreeResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	46, // 38: app.live.SkipChallengeLiveResponse.event_reward:type_name -> entity.LiveEventReward
-	49, // 39: app.live.SkipChallengeLiveResponse.notification:type_name -> entity.Notification
-	48, // 40: app.live.SkipChallengeLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	46, // 41: app.live.SkipTryLiveResponse.event_reward:type_name -> entity.LiveEventReward
-	49, // 42: app.live.SkipTryLiveResponse.notification:type_name -> entity.Notification
-	48, // 43: app.live.SkipTryLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	49, // 44: app.live.GainStampRewardResponse.notification:type_name -> entity.Notification
-	55, // 45: app.live.FetchBattleLiveInvitationResponse.invitations:type_name -> entity.BattleLiveInvitation
-	45, // 46: app.live.FinishArenaLiveRequest.live_finish:type_name -> entity.LiveFinish
-	51, // 47: app.live.FinishArenaLiveRequest.player_result:type_name -> entity.BattleLivePlayerResult
-	52, // 48: app.live.FinishArenaLiveRequest.gekisou_rankings:type_name -> entity.GekisouRanking
-	46, // 49: app.live.FinishArenaLiveResponse.event_reward:type_name -> entity.LiveEventReward
-	48, // 50: app.live.FinishArenaLiveResponse.music_rewards:type_name -> entity.RewardResource
-	49, // 51: app.live.FinishArenaLiveResponse.notification:type_name -> entity.Notification
-	47, // 52: app.live.FinishArenaLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
-	51, // 53: app.live.GetArenaLiveResultResponse.player_result:type_name -> entity.BattleLivePlayerResult
-	53, // 54: app.live.GetArenaLiveResultResponse.reward_state:type_name -> entity.GekisouRankingRewardState
-	46, // 55: app.live.GetArenaLiveResultResponse.event_reward:type_name -> entity.LiveEventReward
-	48, // 56: app.live.GetArenaLiveResultResponse.campaign_drop_rewards:type_name -> entity.RewardResource
-	48, // 57: app.live.GetArenaLiveResultResponse.gekisou_ranking_event_rewards:type_name -> entity.RewardResource
-	50, // 58: app.live.GetArenaLiveResultResponse.try_result:type_name -> entity.TryLiveResult
-	49, // 59: app.live.GetArenaLiveResultResponse.notification:type_name -> entity.Notification
-	0,  // 60: app.live.LiveService.StartFree:input_type -> app.live.StartFreeRequest
-	2,  // 61: app.live.LiveService.FinishFree:input_type -> app.live.FinishFreeRequest
-	4,  // 62: app.live.LiveService.StartChallengeLive:input_type -> app.live.StartChallengeLiveRequest
-	6,  // 63: app.live.LiveService.FinishChallengeLive:input_type -> app.live.FinishChallengeLiveRequest
-	8,  // 64: app.live.LiveService.StartTryLive:input_type -> app.live.StartTryLiveRequest
-	10, // 65: app.live.LiveService.FinishTryLive:input_type -> app.live.FinishTryLiveRequest
-	18, // 66: app.live.LiveService.SkipFree:input_type -> app.live.SkipFreeRequest
-	20, // 67: app.live.LiveService.SkipChallengeLive:input_type -> app.live.SkipChallengeLiveRequest
-	22, // 68: app.live.LiveService.SkipTryLive:input_type -> app.live.SkipTryLiveRequest
-	12, // 69: app.live.LiveService.StartBattleLive:input_type -> app.live.StartBattleLiveRequest
-	28, // 70: app.live.LiveService.CheckMaintenanceCasualMatch:input_type -> app.live.CheckMaintenanceCasualMatchRequest
-	30, // 71: app.live.LiveService.CheckMaintenanceRankMatch:input_type -> app.live.CheckMaintenanceRankMatchRequest
-	32, // 72: app.live.LiveService.CheckMaintenanceFree:input_type -> app.live.CheckMaintenanceFreeRequest
-	14, // 73: app.live.LiveService.FinishBattleLive:input_type -> app.live.FinishBattleLiveRequest
-	16, // 74: app.live.LiveService.GetBattleLiveResult:input_type -> app.live.GetBattleLiveResultRequest
-	24, // 75: app.live.LiveService.SaveSetting:input_type -> app.live.SaveSettingRequest
-	35, // 76: app.live.LiveService.GainStampReward:input_type -> app.live.GainStampRewardRequest
-	26, // 77: app.live.LiveService.GetBattleLiveSearchId:input_type -> app.live.GetBattleLiveSearchIdRequest
-	37, // 78: app.live.LiveService.SendBattleLiveInvitation:input_type -> app.live.SendBattleLiveInvitationRequest
-	56, // 79: app.live.LiveService.FetchBattleLiveInvitation:input_type -> google.protobuf.Empty
-	34, // 80: app.live.LiveService.RemoveBattleLiveInvitation:input_type -> app.live.RemoveBattleLiveInvitationRequest
-	39, // 81: app.live.LiveService.StartArenaLive:input_type -> app.live.StartArenaLiveRequest
-	41, // 82: app.live.LiveService.FinishArenaLive:input_type -> app.live.FinishArenaLiveRequest
-	43, // 83: app.live.LiveService.GetArenaLiveResult:input_type -> app.live.GetArenaLiveResultRequest
-	1,  // 84: app.live.LiveService.StartFree:output_type -> app.live.StartFreeResponse
-	3,  // 85: app.live.LiveService.FinishFree:output_type -> app.live.FinishFreeResponse
-	5,  // 86: app.live.LiveService.StartChallengeLive:output_type -> app.live.StartChallengeLiveResponse
-	7,  // 87: app.live.LiveService.FinishChallengeLive:output_type -> app.live.FinishChallengeLiveResponse
-	9,  // 88: app.live.LiveService.StartTryLive:output_type -> app.live.StartTryLiveResponse
-	11, // 89: app.live.LiveService.FinishTryLive:output_type -> app.live.FinishTryLiveResponse
-	19, // 90: app.live.LiveService.SkipFree:output_type -> app.live.SkipFreeResponse
-	21, // 91: app.live.LiveService.SkipChallengeLive:output_type -> app.live.SkipChallengeLiveResponse
-	23, // 92: app.live.LiveService.SkipTryLive:output_type -> app.live.SkipTryLiveResponse
-	13, // 93: app.live.LiveService.StartBattleLive:output_type -> app.live.StartBattleLiveResponse
-	29, // 94: app.live.LiveService.CheckMaintenanceCasualMatch:output_type -> app.live.CheckMaintenanceCasualMatchResponse
-	31, // 95: app.live.LiveService.CheckMaintenanceRankMatch:output_type -> app.live.CheckMaintenanceRankMatchResponse
-	33, // 96: app.live.LiveService.CheckMaintenanceFree:output_type -> app.live.CheckMaintenanceFreeResponse
-	15, // 97: app.live.LiveService.FinishBattleLive:output_type -> app.live.FinishBattleLiveResponse
-	17, // 98: app.live.LiveService.GetBattleLiveResult:output_type -> app.live.GetBattleLiveResultResponse
-	25, // 99: app.live.LiveService.SaveSetting:output_type -> app.live.SaveSettingResponse
-	36, // 100: app.live.LiveService.GainStampReward:output_type -> app.live.GainStampRewardResponse
-	27, // 101: app.live.LiveService.GetBattleLiveSearchId:output_type -> app.live.GetBattleLiveSearchIdResponse
-	56, // 102: app.live.LiveService.SendBattleLiveInvitation:output_type -> google.protobuf.Empty
-	38, // 103: app.live.LiveService.FetchBattleLiveInvitation:output_type -> app.live.FetchBattleLiveInvitationResponse
-	56, // 104: app.live.LiveService.RemoveBattleLiveInvitation:output_type -> google.protobuf.Empty
-	40, // 105: app.live.LiveService.StartArenaLive:output_type -> app.live.StartArenaLiveResponse
-	42, // 106: app.live.LiveService.FinishArenaLive:output_type -> app.live.FinishArenaLiveResponse
-	44, // 107: app.live.LiveService.GetArenaLiveResult:output_type -> app.live.GetArenaLiveResultResponse
-	84, // [84:108] is the sub-list for method output_type
-	60, // [60:84] is the sub-list for method input_type
-	60, // [60:60] is the sub-list for extension type_name
-	60, // [60:60] is the sub-list for extension extendee
-	0,  // [0:60] is the sub-list for field type_name
+	53,  // 0: app.live.FinishFreeRequest.live_finish:type_name -> entity.LiveFinish
+	54,  // 1: app.live.FinishFreeResponse.event_reward:type_name -> entity.LiveEventReward
+	55,  // 2: app.live.FinishFreeResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
+	56,  // 3: app.live.FinishFreeResponse.music_rewards:type_name -> entity.RewardResource
+	57,  // 4: app.live.FinishFreeResponse.notification:type_name -> entity.Notification
+	56,  // 5: app.live.FinishFreeResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	58,  // 6: app.live.FinishFreeResponse.try_result:type_name -> entity.TryLiveResult
+	53,  // 7: app.live.FinishChallengeLiveRequest.live_finish:type_name -> entity.LiveFinish
+	54,  // 8: app.live.FinishChallengeLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	55,  // 9: app.live.FinishChallengeLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
+	56,  // 10: app.live.FinishChallengeLiveResponse.music_rewards:type_name -> entity.RewardResource
+	57,  // 11: app.live.FinishChallengeLiveResponse.notification:type_name -> entity.Notification
+	56,  // 12: app.live.FinishChallengeLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	53,  // 13: app.live.FinishTryLiveRequest.live_finish:type_name -> entity.LiveFinish
+	54,  // 14: app.live.FinishTryLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	55,  // 15: app.live.FinishTryLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
+	56,  // 16: app.live.FinishTryLiveResponse.music_rewards:type_name -> entity.RewardResource
+	57,  // 17: app.live.FinishTryLiveResponse.notification:type_name -> entity.Notification
+	56,  // 18: app.live.FinishTryLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	58,  // 19: app.live.FinishTryLiveResponse.try_result:type_name -> entity.TryLiveResult
+	53,  // 20: app.live.FinishBattleLiveRequest.live_finish:type_name -> entity.LiveFinish
+	59,  // 21: app.live.FinishBattleLiveRequest.player_result:type_name -> entity.BattleLivePlayerResult
+	60,  // 22: app.live.FinishBattleLiveRequest.gekisou_rankings:type_name -> entity.GekisouRanking
+	54,  // 23: app.live.FinishBattleLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	56,  // 24: app.live.FinishBattleLiveResponse.music_rewards:type_name -> entity.RewardResource
+	57,  // 25: app.live.FinishBattleLiveResponse.notification:type_name -> entity.Notification
+	55,  // 26: app.live.FinishBattleLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
+	59,  // 27: app.live.GetBattleLiveResultResponse.player_result:type_name -> entity.BattleLivePlayerResult
+	61,  // 28: app.live.GetBattleLiveResultResponse.reward_state:type_name -> entity.GekisouRankingRewardState
+	54,  // 29: app.live.GetBattleLiveResultResponse.event_reward:type_name -> entity.LiveEventReward
+	57,  // 30: app.live.GetBattleLiveResultResponse.notification:type_name -> entity.Notification
+	62,  // 31: app.live.GetBattleLiveResultResponse.battle_live_rewards:type_name -> entity.BattleLiveRewardResource
+	56,  // 32: app.live.GetBattleLiveResultResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	56,  // 33: app.live.GetBattleLiveResultResponse.gekisou_ranking_event_rewards:type_name -> entity.RewardResource
+	58,  // 34: app.live.GetBattleLiveResultResponse.try_result:type_name -> entity.TryLiveResult
+	54,  // 35: app.live.SkipFreeResponse.event_reward:type_name -> entity.LiveEventReward
+	57,  // 36: app.live.SkipFreeResponse.notification:type_name -> entity.Notification
+	56,  // 37: app.live.SkipFreeResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	54,  // 38: app.live.SkipChallengeLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	57,  // 39: app.live.SkipChallengeLiveResponse.notification:type_name -> entity.Notification
+	56,  // 40: app.live.SkipChallengeLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	54,  // 41: app.live.SkipTryLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	57,  // 42: app.live.SkipTryLiveResponse.notification:type_name -> entity.Notification
+	56,  // 43: app.live.SkipTryLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	57,  // 44: app.live.GainStampRewardResponse.notification:type_name -> entity.Notification
+	63,  // 45: app.live.FetchBattleLiveInvitationResponse.invitations:type_name -> entity.BattleLiveInvitation
+	53,  // 46: app.live.FinishArenaLiveRequest.live_finish:type_name -> entity.LiveFinish
+	59,  // 47: app.live.FinishArenaLiveRequest.player_result:type_name -> entity.BattleLivePlayerResult
+	60,  // 48: app.live.FinishArenaLiveRequest.gekisou_rankings:type_name -> entity.GekisouRanking
+	54,  // 49: app.live.FinishArenaLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	56,  // 50: app.live.FinishArenaLiveResponse.music_rewards:type_name -> entity.RewardResource
+	57,  // 51: app.live.FinishArenaLiveResponse.notification:type_name -> entity.Notification
+	55,  // 52: app.live.FinishArenaLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
+	59,  // 53: app.live.GetArenaLiveResultResponse.player_result:type_name -> entity.BattleLivePlayerResult
+	61,  // 54: app.live.GetArenaLiveResultResponse.reward_state:type_name -> entity.GekisouRankingRewardState
+	54,  // 55: app.live.GetArenaLiveResultResponse.event_reward:type_name -> entity.LiveEventReward
+	56,  // 56: app.live.GetArenaLiveResultResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	56,  // 57: app.live.GetArenaLiveResultResponse.gekisou_ranking_event_rewards:type_name -> entity.RewardResource
+	58,  // 58: app.live.GetArenaLiveResultResponse.try_result:type_name -> entity.TryLiveResult
+	57,  // 59: app.live.GetArenaLiveResultResponse.notification:type_name -> entity.Notification
+	64,  // 60: app.live.GetArenaLiveResultResponse.league_point_detail:type_name -> entity.ArenaPointChangeDetail
+	64,  // 61: app.live.GetArenaLiveResultResponse.master_point_detail:type_name -> entity.ArenaPointChangeDetail
+	53,  // 62: app.live.NotifyBattleLiveFinishedRequest.live_finish:type_name -> entity.LiveFinish
+	59,  // 63: app.live.NotifyBattleLiveFinishedRequest.player_result:type_name -> entity.BattleLivePlayerResult
+	60,  // 64: app.live.NotifyBattleLiveFinishedRequest.gekisou_rankings:type_name -> entity.GekisouRanking
+	59,  // 65: app.live.CompleteBattleLiveResponse.player_result:type_name -> entity.BattleLivePlayerResult
+	61,  // 66: app.live.CompleteBattleLiveResponse.reward_state:type_name -> entity.GekisouRankingRewardState
+	56,  // 67: app.live.CompleteBattleLiveResponse.music_rewards:type_name -> entity.RewardResource
+	55,  // 68: app.live.CompleteBattleLiveResponse.band_highscore_rating_rewards:type_name -> entity.BandHighScoreRatingReward
+	54,  // 69: app.live.CompleteBattleLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	62,  // 70: app.live.CompleteBattleLiveResponse.battle_live_rewards:type_name -> entity.BattleLiveRewardResource
+	56,  // 71: app.live.CompleteBattleLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	56,  // 72: app.live.CompleteBattleLiveResponse.gekisou_ranking_event_rewards:type_name -> entity.RewardResource
+	58,  // 73: app.live.CompleteBattleLiveResponse.try_result:type_name -> entity.TryLiveResult
+	57,  // 74: app.live.CompleteBattleLiveResponse.notification:type_name -> entity.Notification
+	53,  // 75: app.live.NotifyArenaLiveFinishedRequest.live_finish:type_name -> entity.LiveFinish
+	59,  // 76: app.live.NotifyArenaLiveFinishedRequest.player_result:type_name -> entity.BattleLivePlayerResult
+	60,  // 77: app.live.NotifyArenaLiveFinishedRequest.gekisou_rankings:type_name -> entity.GekisouRanking
+	59,  // 78: app.live.CompleteArenaLiveResponse.player_result:type_name -> entity.BattleLivePlayerResult
+	61,  // 79: app.live.CompleteArenaLiveResponse.reward_state:type_name -> entity.GekisouRankingRewardState
+	56,  // 80: app.live.CompleteArenaLiveResponse.music_rewards:type_name -> entity.RewardResource
+	54,  // 81: app.live.CompleteArenaLiveResponse.event_reward:type_name -> entity.LiveEventReward
+	56,  // 82: app.live.CompleteArenaLiveResponse.campaign_drop_rewards:type_name -> entity.RewardResource
+	56,  // 83: app.live.CompleteArenaLiveResponse.gekisou_ranking_event_rewards:type_name -> entity.RewardResource
+	58,  // 84: app.live.CompleteArenaLiveResponse.try_result:type_name -> entity.TryLiveResult
+	57,  // 85: app.live.CompleteArenaLiveResponse.notification:type_name -> entity.Notification
+	64,  // 86: app.live.CompleteArenaLiveResponse.league_point_detail:type_name -> entity.ArenaPointChangeDetail
+	64,  // 87: app.live.CompleteArenaLiveResponse.master_point_detail:type_name -> entity.ArenaPointChangeDetail
+	0,   // 88: app.live.LiveService.StartFree:input_type -> app.live.StartFreeRequest
+	2,   // 89: app.live.LiveService.FinishFree:input_type -> app.live.FinishFreeRequest
+	4,   // 90: app.live.LiveService.StartChallengeLive:input_type -> app.live.StartChallengeLiveRequest
+	6,   // 91: app.live.LiveService.FinishChallengeLive:input_type -> app.live.FinishChallengeLiveRequest
+	8,   // 92: app.live.LiveService.StartTryLive:input_type -> app.live.StartTryLiveRequest
+	10,  // 93: app.live.LiveService.FinishTryLive:input_type -> app.live.FinishTryLiveRequest
+	18,  // 94: app.live.LiveService.SkipFree:input_type -> app.live.SkipFreeRequest
+	20,  // 95: app.live.LiveService.SkipChallengeLive:input_type -> app.live.SkipChallengeLiveRequest
+	22,  // 96: app.live.LiveService.SkipTryLive:input_type -> app.live.SkipTryLiveRequest
+	12,  // 97: app.live.LiveService.StartBattleLive:input_type -> app.live.StartBattleLiveRequest
+	28,  // 98: app.live.LiveService.CheckMaintenanceCasualMatch:input_type -> app.live.CheckMaintenanceCasualMatchRequest
+	30,  // 99: app.live.LiveService.CheckMaintenanceRankMatch:input_type -> app.live.CheckMaintenanceRankMatchRequest
+	32,  // 100: app.live.LiveService.CheckMaintenanceFree:input_type -> app.live.CheckMaintenanceFreeRequest
+	14,  // 101: app.live.LiveService.FinishBattleLive:input_type -> app.live.FinishBattleLiveRequest
+	16,  // 102: app.live.LiveService.GetBattleLiveResult:input_type -> app.live.GetBattleLiveResultRequest
+	24,  // 103: app.live.LiveService.SaveSetting:input_type -> app.live.SaveSettingRequest
+	35,  // 104: app.live.LiveService.GainStampReward:input_type -> app.live.GainStampRewardRequest
+	26,  // 105: app.live.LiveService.GetBattleLiveSearchId:input_type -> app.live.GetBattleLiveSearchIdRequest
+	37,  // 106: app.live.LiveService.SendBattleLiveInvitation:input_type -> app.live.SendBattleLiveInvitationRequest
+	65,  // 107: app.live.LiveService.FetchBattleLiveInvitation:input_type -> google.protobuf.Empty
+	34,  // 108: app.live.LiveService.RemoveBattleLiveInvitation:input_type -> app.live.RemoveBattleLiveInvitationRequest
+	39,  // 109: app.live.LiveService.StartArenaLive:input_type -> app.live.StartArenaLiveRequest
+	41,  // 110: app.live.LiveService.FinishArenaLive:input_type -> app.live.FinishArenaLiveRequest
+	43,  // 111: app.live.LiveService.GetArenaLiveResult:input_type -> app.live.GetArenaLiveResultRequest
+	45,  // 112: app.live.LiveService.NotifyBattleLiveFinished:input_type -> app.live.NotifyBattleLiveFinishedRequest
+	47,  // 113: app.live.LiveService.CompleteBattleLive:input_type -> app.live.CompleteBattleLiveRequest
+	49,  // 114: app.live.LiveService.NotifyArenaLiveFinished:input_type -> app.live.NotifyArenaLiveFinishedRequest
+	51,  // 115: app.live.LiveService.CompleteArenaLive:input_type -> app.live.CompleteArenaLiveRequest
+	1,   // 116: app.live.LiveService.StartFree:output_type -> app.live.StartFreeResponse
+	3,   // 117: app.live.LiveService.FinishFree:output_type -> app.live.FinishFreeResponse
+	5,   // 118: app.live.LiveService.StartChallengeLive:output_type -> app.live.StartChallengeLiveResponse
+	7,   // 119: app.live.LiveService.FinishChallengeLive:output_type -> app.live.FinishChallengeLiveResponse
+	9,   // 120: app.live.LiveService.StartTryLive:output_type -> app.live.StartTryLiveResponse
+	11,  // 121: app.live.LiveService.FinishTryLive:output_type -> app.live.FinishTryLiveResponse
+	19,  // 122: app.live.LiveService.SkipFree:output_type -> app.live.SkipFreeResponse
+	21,  // 123: app.live.LiveService.SkipChallengeLive:output_type -> app.live.SkipChallengeLiveResponse
+	23,  // 124: app.live.LiveService.SkipTryLive:output_type -> app.live.SkipTryLiveResponse
+	13,  // 125: app.live.LiveService.StartBattleLive:output_type -> app.live.StartBattleLiveResponse
+	29,  // 126: app.live.LiveService.CheckMaintenanceCasualMatch:output_type -> app.live.CheckMaintenanceCasualMatchResponse
+	31,  // 127: app.live.LiveService.CheckMaintenanceRankMatch:output_type -> app.live.CheckMaintenanceRankMatchResponse
+	33,  // 128: app.live.LiveService.CheckMaintenanceFree:output_type -> app.live.CheckMaintenanceFreeResponse
+	15,  // 129: app.live.LiveService.FinishBattleLive:output_type -> app.live.FinishBattleLiveResponse
+	17,  // 130: app.live.LiveService.GetBattleLiveResult:output_type -> app.live.GetBattleLiveResultResponse
+	25,  // 131: app.live.LiveService.SaveSetting:output_type -> app.live.SaveSettingResponse
+	36,  // 132: app.live.LiveService.GainStampReward:output_type -> app.live.GainStampRewardResponse
+	27,  // 133: app.live.LiveService.GetBattleLiveSearchId:output_type -> app.live.GetBattleLiveSearchIdResponse
+	65,  // 134: app.live.LiveService.SendBattleLiveInvitation:output_type -> google.protobuf.Empty
+	38,  // 135: app.live.LiveService.FetchBattleLiveInvitation:output_type -> app.live.FetchBattleLiveInvitationResponse
+	65,  // 136: app.live.LiveService.RemoveBattleLiveInvitation:output_type -> google.protobuf.Empty
+	40,  // 137: app.live.LiveService.StartArenaLive:output_type -> app.live.StartArenaLiveResponse
+	42,  // 138: app.live.LiveService.FinishArenaLive:output_type -> app.live.FinishArenaLiveResponse
+	44,  // 139: app.live.LiveService.GetArenaLiveResult:output_type -> app.live.GetArenaLiveResultResponse
+	46,  // 140: app.live.LiveService.NotifyBattleLiveFinished:output_type -> app.live.NotifyBattleLiveFinishedResponse
+	48,  // 141: app.live.LiveService.CompleteBattleLive:output_type -> app.live.CompleteBattleLiveResponse
+	50,  // 142: app.live.LiveService.NotifyArenaLiveFinished:output_type -> app.live.NotifyArenaLiveFinishedResponse
+	52,  // 143: app.live.LiveService.CompleteArenaLive:output_type -> app.live.CompleteArenaLiveResponse
+	116, // [116:144] is the sub-list for method output_type
+	88,  // [88:116] is the sub-list for method input_type
+	88,  // [88:88] is the sub-list for extension type_name
+	88,  // [88:88] is the sub-list for extension extendee
+	0,   // [0:88] is the sub-list for field type_name
 }
 
 func init() { file_app_live_live_service_proto_init() }
@@ -3305,7 +4118,7 @@ func file_app_live_live_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_live_live_service_proto_rawDesc), len(file_app_live_live_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   45,
+			NumMessages:   53,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -38,6 +38,13 @@ message ItemStatusResponse {
 	PaymentDenyReason status = 1;
 	int64 remain_count = 2;
 	ShopResetType reset_type = 3;
+	ProvisionalPurchase provisional_purchase = 4;
+}
+
+message ProvisionalPurchase {
+	int64 shop_item_id = 1;
+	.google.protobuf.Timestamp expires_at = 2;
+	string transaction_id = 3;
 }
 
 message ExecutePaymentRequest {

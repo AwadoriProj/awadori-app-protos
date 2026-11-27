@@ -44,6 +44,10 @@ const (
 	LiveService_StartArenaLive_FullMethodName              = "/app.live.LiveService/StartArenaLive"
 	LiveService_FinishArenaLive_FullMethodName             = "/app.live.LiveService/FinishArenaLive"
 	LiveService_GetArenaLiveResult_FullMethodName          = "/app.live.LiveService/GetArenaLiveResult"
+	LiveService_NotifyBattleLiveFinished_FullMethodName    = "/app.live.LiveService/NotifyBattleLiveFinished"
+	LiveService_CompleteBattleLive_FullMethodName          = "/app.live.LiveService/CompleteBattleLive"
+	LiveService_NotifyArenaLiveFinished_FullMethodName     = "/app.live.LiveService/NotifyArenaLiveFinished"
+	LiveService_CompleteArenaLive_FullMethodName           = "/app.live.LiveService/CompleteArenaLive"
 )
 
 // LiveServiceClient is the client API for LiveService service.
@@ -74,6 +78,10 @@ type LiveServiceClient interface {
 	StartArenaLive(ctx context.Context, in *StartArenaLiveRequest, opts ...grpc.CallOption) (*StartArenaLiveResponse, error)
 	FinishArenaLive(ctx context.Context, in *FinishArenaLiveRequest, opts ...grpc.CallOption) (*FinishArenaLiveResponse, error)
 	GetArenaLiveResult(ctx context.Context, in *GetArenaLiveResultRequest, opts ...grpc.CallOption) (*GetArenaLiveResultResponse, error)
+	NotifyBattleLiveFinished(ctx context.Context, in *NotifyBattleLiveFinishedRequest, opts ...grpc.CallOption) (*NotifyBattleLiveFinishedResponse, error)
+	CompleteBattleLive(ctx context.Context, in *CompleteBattleLiveRequest, opts ...grpc.CallOption) (*CompleteBattleLiveResponse, error)
+	NotifyArenaLiveFinished(ctx context.Context, in *NotifyArenaLiveFinishedRequest, opts ...grpc.CallOption) (*NotifyArenaLiveFinishedResponse, error)
+	CompleteArenaLive(ctx context.Context, in *CompleteArenaLiveRequest, opts ...grpc.CallOption) (*CompleteArenaLiveResponse, error)
 }
 
 type liveServiceClient struct {
@@ -324,6 +332,46 @@ func (c *liveServiceClient) GetArenaLiveResult(ctx context.Context, in *GetArena
 	return out, nil
 }
 
+func (c *liveServiceClient) NotifyBattleLiveFinished(ctx context.Context, in *NotifyBattleLiveFinishedRequest, opts ...grpc.CallOption) (*NotifyBattleLiveFinishedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifyBattleLiveFinishedResponse)
+	err := c.cc.Invoke(ctx, LiveService_NotifyBattleLiveFinished_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *liveServiceClient) CompleteBattleLive(ctx context.Context, in *CompleteBattleLiveRequest, opts ...grpc.CallOption) (*CompleteBattleLiveResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompleteBattleLiveResponse)
+	err := c.cc.Invoke(ctx, LiveService_CompleteBattleLive_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *liveServiceClient) NotifyArenaLiveFinished(ctx context.Context, in *NotifyArenaLiveFinishedRequest, opts ...grpc.CallOption) (*NotifyArenaLiveFinishedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotifyArenaLiveFinishedResponse)
+	err := c.cc.Invoke(ctx, LiveService_NotifyArenaLiveFinished_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *liveServiceClient) CompleteArenaLive(ctx context.Context, in *CompleteArenaLiveRequest, opts ...grpc.CallOption) (*CompleteArenaLiveResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompleteArenaLiveResponse)
+	err := c.cc.Invoke(ctx, LiveService_CompleteArenaLive_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // LiveServiceServer is the server API for LiveService service.
 // All implementations must embed UnimplementedLiveServiceServer
 // for forward compatibility.
@@ -352,6 +400,10 @@ type LiveServiceServer interface {
 	StartArenaLive(context.Context, *StartArenaLiveRequest) (*StartArenaLiveResponse, error)
 	FinishArenaLive(context.Context, *FinishArenaLiveRequest) (*FinishArenaLiveResponse, error)
 	GetArenaLiveResult(context.Context, *GetArenaLiveResultRequest) (*GetArenaLiveResultResponse, error)
+	NotifyBattleLiveFinished(context.Context, *NotifyBattleLiveFinishedRequest) (*NotifyBattleLiveFinishedResponse, error)
+	CompleteBattleLive(context.Context, *CompleteBattleLiveRequest) (*CompleteBattleLiveResponse, error)
+	NotifyArenaLiveFinished(context.Context, *NotifyArenaLiveFinishedRequest) (*NotifyArenaLiveFinishedResponse, error)
+	CompleteArenaLive(context.Context, *CompleteArenaLiveRequest) (*CompleteArenaLiveResponse, error)
 	mustEmbedUnimplementedLiveServiceServer()
 }
 
@@ -433,6 +485,18 @@ func (UnimplementedLiveServiceServer) FinishArenaLive(context.Context, *FinishAr
 }
 func (UnimplementedLiveServiceServer) GetArenaLiveResult(context.Context, *GetArenaLiveResultRequest) (*GetArenaLiveResultResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetArenaLiveResult not implemented")
+}
+func (UnimplementedLiveServiceServer) NotifyBattleLiveFinished(context.Context, *NotifyBattleLiveFinishedRequest) (*NotifyBattleLiveFinishedResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method NotifyBattleLiveFinished not implemented")
+}
+func (UnimplementedLiveServiceServer) CompleteBattleLive(context.Context, *CompleteBattleLiveRequest) (*CompleteBattleLiveResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CompleteBattleLive not implemented")
+}
+func (UnimplementedLiveServiceServer) NotifyArenaLiveFinished(context.Context, *NotifyArenaLiveFinishedRequest) (*NotifyArenaLiveFinishedResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method NotifyArenaLiveFinished not implemented")
+}
+func (UnimplementedLiveServiceServer) CompleteArenaLive(context.Context, *CompleteArenaLiveRequest) (*CompleteArenaLiveResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CompleteArenaLive not implemented")
 }
 func (UnimplementedLiveServiceServer) mustEmbedUnimplementedLiveServiceServer() {}
 func (UnimplementedLiveServiceServer) testEmbeddedByValue()                     {}
@@ -887,6 +951,78 @@ func _LiveService_GetArenaLiveResult_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LiveService_NotifyBattleLiveFinished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifyBattleLiveFinishedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LiveServiceServer).NotifyBattleLiveFinished(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LiveService_NotifyBattleLiveFinished_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LiveServiceServer).NotifyBattleLiveFinished(ctx, req.(*NotifyBattleLiveFinishedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LiveService_CompleteBattleLive_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteBattleLiveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LiveServiceServer).CompleteBattleLive(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LiveService_CompleteBattleLive_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LiveServiceServer).CompleteBattleLive(ctx, req.(*CompleteBattleLiveRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LiveService_NotifyArenaLiveFinished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotifyArenaLiveFinishedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LiveServiceServer).NotifyArenaLiveFinished(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LiveService_NotifyArenaLiveFinished_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LiveServiceServer).NotifyArenaLiveFinished(ctx, req.(*NotifyArenaLiveFinishedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LiveService_CompleteArenaLive_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteArenaLiveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LiveServiceServer).CompleteArenaLive(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LiveService_CompleteArenaLive_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LiveServiceServer).CompleteArenaLive(ctx, req.(*CompleteArenaLiveRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // LiveService_ServiceDesc is the grpc.ServiceDesc for LiveService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -989,6 +1125,22 @@ var LiveService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetArenaLiveResult",
 			Handler:    _LiveService_GetArenaLiveResult_Handler,
+		},
+		{
+			MethodName: "NotifyBattleLiveFinished",
+			Handler:    _LiveService_NotifyBattleLiveFinished_Handler,
+		},
+		{
+			MethodName: "CompleteBattleLive",
+			Handler:    _LiveService_CompleteBattleLive_Handler,
+		},
+		{
+			MethodName: "NotifyArenaLiveFinished",
+			Handler:    _LiveService_NotifyArenaLiveFinished_Handler,
+		},
+		{
+			MethodName: "CompleteArenaLive",
+			Handler:    _LiveService_CompleteArenaLive_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

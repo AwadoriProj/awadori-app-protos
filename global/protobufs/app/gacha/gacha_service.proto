@@ -47,6 +47,7 @@ message ConvertPointRequest {
 
 message ConvertPointResponse {
 	.entity.Notification notification = 1;
+	repeated .entity.ConvertedResource converted_resources = 2;
 }
 
 message CheckMaintenanceGachaRequest {

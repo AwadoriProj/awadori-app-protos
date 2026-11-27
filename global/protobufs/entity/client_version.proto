@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package entity;
+
+option csharp_namespace = "App.Protobuf.Entity";
+
+enum ClientVersionPlatform {
+	CLIENT_VERSION_PLATFORM_ALL = 0;
+	CLIENT_VERSION_PLATFORM_IOS = 1;
+	CLIENT_VERSION_PLATFORM_ANDROID = 2;
+}
+
+message ClientVersionSetting {
+	int64 id = 1;
+	ClientVersionPlatform platform = 2;
+	string required_version = 3;
+	string recommended_version = 4;
+	int64 start_at = 5;
+	string memo = 6;
+}

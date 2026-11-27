@@ -18,6 +18,8 @@ enum MessageType {
 	MessageType_Chat_InviteLeague = 4;
 	MessageType_Chat_RoomDismiss = 5;
 	MessageType_System_FriendAdded = 6;
+	MessageType_Chat_GachaResult = 7;
+	MessageType_Chat_LiveResult = 8;
 }
 
 enum EIMType {

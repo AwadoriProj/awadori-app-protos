@@ -54,6 +54,7 @@ message GetPlayerDataResponse {
 	string iap_apple_account_binding = 9;
 	int32 chat_report_used_today = 100;
 	repeated int64 room_ids = 101;
+	string battle_ticket = 102;
 }
 
 message EditProfileRequest {

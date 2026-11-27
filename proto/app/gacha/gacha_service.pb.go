@@ -406,10 +406,11 @@ func (x *ConvertPointRequest) GetExchangeId() []int64 {
 }
 
 type ConvertPointResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Notification  *entity.Notification   `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState      `protogen:"open.v1"`
+	Notification       *entity.Notification        `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
+	ConvertedResources []*entity.ConvertedResource `protobuf:"bytes,2,rep,name=converted_resources,json=convertedResources,proto3" json:"converted_resources,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ConvertPointResponse) Reset() {
@@ -445,6 +446,13 @@ func (*ConvertPointResponse) Descriptor() ([]byte, []int) {
 func (x *ConvertPointResponse) GetNotification() *entity.Notification {
 	if x != nil {
 		return x.Notification
+	}
+	return nil
+}
+
+func (x *ConvertPointResponse) GetConvertedResources() []*entity.ConvertedResource {
+	if x != nil {
+		return x.ConvertedResources
 	}
 	return nil
 }
@@ -716,9 +724,10 @@ const file_app_gacha_gacha_service_proto_rawDesc = "" +
 	"\x11execution_history\x18\x02 \x03(\v2\x1d.entity.GachaExecutionHistoryR\x10executionHistory\"6\n" +
 	"\x13ConvertPointRequest\x12\x1f\n" +
 	"\vexchange_id\x18\x01 \x03(\x03R\n" +
-	"exchangeId\"P\n" +
+	"exchangeId\"\x9c\x01\n" +
 	"\x14ConvertPointResponse\x128\n" +
-	"\fnotification\x18\x01 \x01(\v2\x14.entity.NotificationR\fnotification\"\x1e\n" +
+	"\fnotification\x18\x01 \x01(\v2\x14.entity.NotificationR\fnotification\x12J\n" +
+	"\x13converted_resources\x18\x02 \x03(\v2\x19.entity.ConvertedResourceR\x12convertedResources\"\x1e\n" +
 	"\x1cCheckMaintenanceGachaRequest\"\x1f\n" +
 	"\x1dCheckMaintenanceGachaResponse\"|\n" +
 	"\x12ProbabilityRequest\x12\x19\n" +
@@ -785,9 +794,10 @@ var file_app_gacha_gacha_service_proto_goTypes = []any{
 	(*entity.Notification)(nil),           // 15: entity.Notification
 	(*entity.GachaHistory)(nil),           // 16: entity.GachaHistory
 	(*entity.GachaExecutionHistory)(nil),  // 17: entity.GachaExecutionHistory
-	(*entity.LotProbability)(nil),         // 18: entity.LotProbability
-	(*entity.PrizeProbability)(nil),       // 19: entity.PrizeProbability
-	(*entity.Probability)(nil),            // 20: entity.Probability
+	(*entity.ConvertedResource)(nil),      // 18: entity.ConvertedResource
+	(*entity.LotProbability)(nil),         // 19: entity.LotProbability
+	(*entity.PrizeProbability)(nil),       // 20: entity.PrizeProbability
+	(*entity.Probability)(nil),            // 21: entity.Probability
 }
 var file_app_gacha_gacha_service_proto_depIdxs = []int32{
 	15, // 0: app.gacha.ExecuteResponse.notification:type_name -> entity.Notification
@@ -795,31 +805,32 @@ var file_app_gacha_gacha_service_proto_depIdxs = []int32{
 	16, // 2: app.gacha.HistoryResponse.history:type_name -> entity.GachaHistory
 	17, // 3: app.gacha.HistoryResponse.execution_history:type_name -> entity.GachaExecutionHistory
 	15, // 4: app.gacha.ConvertPointResponse.notification:type_name -> entity.Notification
-	18, // 5: app.gacha.ProbabilityResponse.lot:type_name -> entity.LotProbability
-	19, // 6: app.gacha.ProbabilityResponse.prize:type_name -> entity.PrizeProbability
-	18, // 7: app.gacha.ProbabilityResponse.ensured_lot:type_name -> entity.LotProbability
-	19, // 8: app.gacha.ProbabilityResponse.ensured_prize:type_name -> entity.PrizeProbability
-	12, // 9: app.gacha.ProbabilityResponse.probabilities:type_name -> app.gacha.ProbabilityResponse.ProbabilitiesEntry
-	13, // 10: app.gacha.ProbabilityResponse.products:type_name -> app.gacha.ProbabilityResponse.ProductsEntry
-	14, // 11: app.gacha.ProbabilityResponse.ensured_products:type_name -> app.gacha.ProbabilityResponse.EnsuredProductsEntry
-	20, // 12: app.gacha.ProbabilityResponse.ProbabilitiesEntry.value:type_name -> entity.Probability
-	0,  // 13: app.gacha.GachaService.Execute:input_type -> app.gacha.ExecuteRequest
-	2,  // 14: app.gacha.GachaService.ExecuteVip:input_type -> app.gacha.ExecuteVipRequest
-	4,  // 15: app.gacha.GachaService.History:input_type -> app.gacha.HistoryRequest
-	6,  // 16: app.gacha.GachaService.ConvertPoint:input_type -> app.gacha.ConvertPointRequest
-	8,  // 17: app.gacha.GachaService.CheckMaintenanceGacha:input_type -> app.gacha.CheckMaintenanceGachaRequest
-	10, // 18: app.gacha.GachaService.Probability:input_type -> app.gacha.ProbabilityRequest
-	1,  // 19: app.gacha.GachaService.Execute:output_type -> app.gacha.ExecuteResponse
-	3,  // 20: app.gacha.GachaService.ExecuteVip:output_type -> app.gacha.ExecuteVipResponse
-	5,  // 21: app.gacha.GachaService.History:output_type -> app.gacha.HistoryResponse
-	7,  // 22: app.gacha.GachaService.ConvertPoint:output_type -> app.gacha.ConvertPointResponse
-	9,  // 23: app.gacha.GachaService.CheckMaintenanceGacha:output_type -> app.gacha.CheckMaintenanceGachaResponse
-	11, // 24: app.gacha.GachaService.Probability:output_type -> app.gacha.ProbabilityResponse
-	19, // [19:25] is the sub-list for method output_type
-	13, // [13:19] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	18, // 5: app.gacha.ConvertPointResponse.converted_resources:type_name -> entity.ConvertedResource
+	19, // 6: app.gacha.ProbabilityResponse.lot:type_name -> entity.LotProbability
+	20, // 7: app.gacha.ProbabilityResponse.prize:type_name -> entity.PrizeProbability
+	19, // 8: app.gacha.ProbabilityResponse.ensured_lot:type_name -> entity.LotProbability
+	20, // 9: app.gacha.ProbabilityResponse.ensured_prize:type_name -> entity.PrizeProbability
+	12, // 10: app.gacha.ProbabilityResponse.probabilities:type_name -> app.gacha.ProbabilityResponse.ProbabilitiesEntry
+	13, // 11: app.gacha.ProbabilityResponse.products:type_name -> app.gacha.ProbabilityResponse.ProductsEntry
+	14, // 12: app.gacha.ProbabilityResponse.ensured_products:type_name -> app.gacha.ProbabilityResponse.EnsuredProductsEntry
+	21, // 13: app.gacha.ProbabilityResponse.ProbabilitiesEntry.value:type_name -> entity.Probability
+	0,  // 14: app.gacha.GachaService.Execute:input_type -> app.gacha.ExecuteRequest
+	2,  // 15: app.gacha.GachaService.ExecuteVip:input_type -> app.gacha.ExecuteVipRequest
+	4,  // 16: app.gacha.GachaService.History:input_type -> app.gacha.HistoryRequest
+	6,  // 17: app.gacha.GachaService.ConvertPoint:input_type -> app.gacha.ConvertPointRequest
+	8,  // 18: app.gacha.GachaService.CheckMaintenanceGacha:input_type -> app.gacha.CheckMaintenanceGachaRequest
+	10, // 19: app.gacha.GachaService.Probability:input_type -> app.gacha.ProbabilityRequest
+	1,  // 20: app.gacha.GachaService.Execute:output_type -> app.gacha.ExecuteResponse
+	3,  // 21: app.gacha.GachaService.ExecuteVip:output_type -> app.gacha.ExecuteVipResponse
+	5,  // 22: app.gacha.GachaService.History:output_type -> app.gacha.HistoryResponse
+	7,  // 23: app.gacha.GachaService.ConvertPoint:output_type -> app.gacha.ConvertPointResponse
+	9,  // 24: app.gacha.GachaService.CheckMaintenanceGacha:output_type -> app.gacha.CheckMaintenanceGachaResponse
+	11, // 25: app.gacha.GachaService.Probability:output_type -> app.gacha.ProbabilityResponse
+	20, // [20:26] is the sub-list for method output_type
+	14, // [14:20] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_app_gacha_gacha_service_proto_init() }

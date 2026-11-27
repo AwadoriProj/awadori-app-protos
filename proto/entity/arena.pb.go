@@ -929,6 +929,130 @@ func (x *ArenaDedicatedDecks) GetIsNew() bool {
 	return false
 }
 
+type ArenaPointChangeDetail struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	BeforePoint       int64                  `protobuf:"varint,1,opt,name=before_point,json=beforePoint,proto3" json:"before_point,omitempty"`
+	AfterPoint        int64                  `protobuf:"varint,2,opt,name=after_point,json=afterPoint,proto3" json:"after_point,omitempty"`
+	DiffPoint         int64                  `protobuf:"varint,3,opt,name=diff_point,json=diffPoint,proto3" json:"diff_point,omitempty"`
+	GainPoint         int64                  `protobuf:"varint,4,opt,name=gain_point,json=gainPoint,proto3" json:"gain_point,omitempty"`
+	BasePoint         int64                  `protobuf:"varint,5,opt,name=base_point,json=basePoint,proto3" json:"base_point,omitempty"`
+	AdjustedPoint     int64                  `protobuf:"varint,6,opt,name=adjusted_point,json=adjustedPoint,proto3" json:"adjusted_point,omitempty"`
+	HighPointPenalty  int64                  `protobuf:"varint,7,opt,name=high_point_penalty,json=highPointPenalty,proto3" json:"high_point_penalty,omitempty"`
+	CatchUpBonus      int64                  `protobuf:"varint,8,opt,name=catch_up_bonus,json=catchUpBonus,proto3" json:"catch_up_bonus,omitempty"`
+	SupportItemPoint  int64                  `protobuf:"varint,9,opt,name=support_item_point,json=supportItemPoint,proto3" json:"support_item_point,omitempty"`
+	MinGuaranteePoint int64                  `protobuf:"varint,10,opt,name=min_guarantee_point,json=minGuaranteePoint,proto3" json:"min_guarantee_point,omitempty"`
+	AfterRankId       int64                  `protobuf:"varint,11,opt,name=after_rank_id,json=afterRankId,proto3" json:"after_rank_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ArenaPointChangeDetail) Reset() {
+	*x = ArenaPointChangeDetail{}
+	mi := &file_entity_arena_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArenaPointChangeDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArenaPointChangeDetail) ProtoMessage() {}
+
+func (x *ArenaPointChangeDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_entity_arena_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArenaPointChangeDetail.ProtoReflect.Descriptor instead.
+func (*ArenaPointChangeDetail) Descriptor() ([]byte, []int) {
+	return file_entity_arena_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ArenaPointChangeDetail) GetBeforePoint() int64 {
+	if x != nil {
+		return x.BeforePoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetAfterPoint() int64 {
+	if x != nil {
+		return x.AfterPoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetDiffPoint() int64 {
+	if x != nil {
+		return x.DiffPoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetGainPoint() int64 {
+	if x != nil {
+		return x.GainPoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetBasePoint() int64 {
+	if x != nil {
+		return x.BasePoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetAdjustedPoint() int64 {
+	if x != nil {
+		return x.AdjustedPoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetHighPointPenalty() int64 {
+	if x != nil {
+		return x.HighPointPenalty
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetCatchUpBonus() int64 {
+	if x != nil {
+		return x.CatchUpBonus
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetSupportItemPoint() int64 {
+	if x != nil {
+		return x.SupportItemPoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetMinGuaranteePoint() int64 {
+	if x != nil {
+		return x.MinGuaranteePoint
+	}
+	return 0
+}
+
+func (x *ArenaPointChangeDetail) GetAfterRankId() int64 {
+	if x != nil {
+		return x.AfterRankId
+	}
+	return 0
+}
+
 var File_entity_arena_proto protoreflect.FileDescriptor
 
 const file_entity_arena_proto_rawDesc = "" +
@@ -990,7 +1114,24 @@ const file_entity_arena_proto_rawDesc = "" +
 	"\x17arena_dedicated_deck_id\x18\x01 \x01(\x05R\x14arenaDedicatedDeckId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12&\n" +
 	"\x05cards\x18\x03 \x03(\v2\x10.entity.DeckCardR\x05cards\x12\x15\n" +
-	"\x06is_new\x18\x04 \x01(\bR\x05isNewB\x16\xaa\x02\x13App.Protobuf.Entityb\x06proto3"
+	"\x06is_new\x18\x04 \x01(\bR\x05isNew\"\xb6\x03\n" +
+	"\x16ArenaPointChangeDetail\x12!\n" +
+	"\fbefore_point\x18\x01 \x01(\x03R\vbeforePoint\x12\x1f\n" +
+	"\vafter_point\x18\x02 \x01(\x03R\n" +
+	"afterPoint\x12\x1d\n" +
+	"\n" +
+	"diff_point\x18\x03 \x01(\x03R\tdiffPoint\x12\x1d\n" +
+	"\n" +
+	"gain_point\x18\x04 \x01(\x03R\tgainPoint\x12\x1d\n" +
+	"\n" +
+	"base_point\x18\x05 \x01(\x03R\tbasePoint\x12%\n" +
+	"\x0eadjusted_point\x18\x06 \x01(\x03R\radjustedPoint\x12,\n" +
+	"\x12high_point_penalty\x18\a \x01(\x03R\x10highPointPenalty\x12$\n" +
+	"\x0ecatch_up_bonus\x18\b \x01(\x03R\fcatchUpBonus\x12,\n" +
+	"\x12support_item_point\x18\t \x01(\x03R\x10supportItemPoint\x12.\n" +
+	"\x13min_guarantee_point\x18\n" +
+	" \x01(\x03R\x11minGuaranteePoint\x12\"\n" +
+	"\rafter_rank_id\x18\v \x01(\x03R\vafterRankIdB\x16\xaa\x02\x13App.Protobuf.Entityb\x06proto3"
 
 var (
 	file_entity_arena_proto_rawDescOnce sync.Once
@@ -1004,7 +1145,7 @@ func file_entity_arena_proto_rawDescGZIP() []byte {
 	return file_entity_arena_proto_rawDescData
 }
 
-var file_entity_arena_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_entity_arena_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_entity_arena_proto_goTypes = []any{
 	(*ArenaLp)(nil),                     // 0: entity.ArenaLp
 	(*ArenaLpRankDiff)(nil),             // 1: entity.ArenaLpRankDiff
@@ -1023,15 +1164,16 @@ var file_entity_arena_proto_goTypes = []any{
 	(*ArenaMyRankLeaguePoint)(nil),      // 14: entity.ArenaMyRankLeaguePoint
 	(*ArenaMatchingHistories)(nil),      // 15: entity.ArenaMatchingHistories
 	(*ArenaDedicatedDecks)(nil),         // 16: entity.ArenaDedicatedDecks
-	(*PlayerSimpleProfile)(nil),         // 17: entity.PlayerSimpleProfile
-	(*DeckDetail)(nil),                  // 18: entity.DeckDetail
-	(*DeckCard)(nil),                    // 19: entity.DeckCard
+	(*ArenaPointChangeDetail)(nil),      // 17: entity.ArenaPointChangeDetail
+	(*PlayerSimpleProfile)(nil),         // 18: entity.PlayerSimpleProfile
+	(*DeckDetail)(nil),                  // 19: entity.DeckDetail
+	(*DeckCard)(nil),                    // 20: entity.DeckCard
 }
 var file_entity_arena_proto_depIdxs = []int32{
 	0,  // 0: entity.ArenaSeason.lp:type_name -> entity.ArenaLp
-	17, // 1: entity.ArenaRankingEntry.profile:type_name -> entity.PlayerSimpleProfile
-	18, // 2: entity.ArenaRankingEntry.deck:type_name -> entity.DeckDetail
-	19, // 3: entity.ArenaDedicatedDecks.cards:type_name -> entity.DeckCard
+	18, // 1: entity.ArenaRankingEntry.profile:type_name -> entity.PlayerSimpleProfile
+	19, // 2: entity.ArenaRankingEntry.deck:type_name -> entity.DeckDetail
+	20, // 3: entity.ArenaDedicatedDecks.cards:type_name -> entity.DeckCard
 	4,  // [4:4] is the sub-list for method output_type
 	4,  // [4:4] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
@@ -1053,7 +1195,7 @@ func file_entity_arena_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_entity_arena_proto_rawDesc), len(file_entity_arena_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   17,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

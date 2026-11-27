@@ -281,6 +281,7 @@ type GetPlayerDataResponse struct {
 	IapAppleAccountBinding  string                 `protobuf:"bytes,9,opt,name=iap_apple_account_binding,json=iapAppleAccountBinding,proto3" json:"iap_apple_account_binding,omitempty"`
 	ChatReportUsedToday     int32                  `protobuf:"varint,100,opt,name=chat_report_used_today,json=chatReportUsedToday,proto3" json:"chat_report_used_today,omitempty"`
 	RoomIds                 []int64                `protobuf:"varint,101,rep,packed,name=room_ids,json=roomIds,proto3" json:"room_ids,omitempty"`
+	BattleTicket            string                 `protobuf:"bytes,102,opt,name=battle_ticket,json=battleTicket,proto3" json:"battle_ticket,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -390,6 +391,13 @@ func (x *GetPlayerDataResponse) GetRoomIds() []int64 {
 		return x.RoomIds
 	}
 	return nil
+}
+
+func (x *GetPlayerDataResponse) GetBattleTicket() string {
+	if x != nil {
+		return x.BattleTicket
+	}
+	return ""
 }
 
 type EditProfileRequest struct {
@@ -2389,7 +2397,7 @@ const file_app_player_player_service_proto_rawDesc = "" +
 	"\x12login_bonus_update\x18\x01 \x03(\v2\x17.entity.LoginBonusSheetR\x10loginBonusUpdate\x12,\n" +
 	"\bcomeback\x18\x02 \x01(\v2\x10.entity.ComebackR\bcomeback\x12\x1d\n" +
 	"\x03vip\x18\x03 \x01(\v2\v.entity.VipR\x03vip\x128\n" +
-	"\fnotification\x18\x04 \x01(\v2\x14.entity.NotificationR\fnotification\"\xa3\x04\n" +
+	"\fnotification\x18\x04 \x01(\v2\x14.entity.NotificationR\fnotification\"\xc8\x04\n" +
 	"\x15GetPlayerDataResponse\x123\n" +
 	"\vplayer_data\x18\x01 \x01(\v2\x12.entity.PlayerDataR\n" +
 	"playerData\x128\n" +
@@ -2406,7 +2414,8 @@ const file_app_player_player_service_proto_rawDesc = "" +
 	"\x1aiap_google_account_binding\x18\b \x01(\tR\x17iapGoogleAccountBinding\x129\n" +
 	"\x19iap_apple_account_binding\x18\t \x01(\tR\x16iapAppleAccountBinding\x123\n" +
 	"\x16chat_report_used_today\x18d \x01(\x05R\x13chatReportUsedToday\x12\x19\n" +
-	"\broom_ids\x18e \x03(\x03R\aroomIds\"(\n" +
+	"\broom_ids\x18e \x03(\x03R\aroomIds\x12#\n" +
+	"\rbattle_ticket\x18f \x01(\tR\fbattleTicket\"(\n" +
 	"\x12EditProfileRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\"\x15\n" +
 	"\x13EditProfileResponse\":\n" +

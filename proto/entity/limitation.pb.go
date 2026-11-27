@@ -78,6 +78,7 @@ type Limitation struct {
 	LimitationType LimitationType         `protobuf:"varint,1,opt,name=limitation_type,json=limitationType,proto3,enum=entity.LimitationType" json:"limitation_type,omitempty"`
 	Message        string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	LimitationId   int64                  `protobuf:"varint,3,opt,name=limitation_id,json=limitationId,proto3" json:"limitation_id,omitempty"`
+	EndAt          int64                  `protobuf:"varint,4,opt,name=end_at,json=endAt,proto3" json:"end_at,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -133,16 +134,24 @@ func (x *Limitation) GetLimitationId() int64 {
 	return 0
 }
 
+func (x *Limitation) GetEndAt() int64 {
+	if x != nil {
+		return x.EndAt
+	}
+	return 0
+}
+
 var File_entity_limitation_proto protoreflect.FileDescriptor
 
 const file_entity_limitation_proto_rawDesc = "" +
 	"\n" +
-	"\x17entity/limitation.proto\x12\x06entity\"\x8c\x01\n" +
+	"\x17entity/limitation.proto\x12\x06entity\"\xa3\x01\n" +
 	"\n" +
 	"Limitation\x12?\n" +
 	"\x0flimitation_type\x18\x01 \x01(\x0e2\x16.entity.LimitationTypeR\x0elimitationType\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12#\n" +
-	"\rlimitation_id\x18\x03 \x01(\x03R\flimitationId*I\n" +
+	"\rlimitation_id\x18\x03 \x01(\x03R\flimitationId\x12\x15\n" +
+	"\x06end_at\x18\x04 \x01(\x03R\x05endAt*I\n" +
 	"\x0eLimitationType\x12\b\n" +
 	"\x04NONE\x10\x00\x12\v\n" +
 	"\aWARNING\x10\x01\x12\x0f\n" +

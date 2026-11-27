@@ -256,12 +256,13 @@ func (x *ItemStatusRequest) GetShopItemId() int64 {
 }
 
 type ItemStatusResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        PaymentDenyReason      `protobuf:"varint,1,opt,name=status,proto3,enum=app.external_payments.PaymentDenyReason" json:"status,omitempty"`
-	RemainCount   int64                  `protobuf:"varint,2,opt,name=remain_count,json=remainCount,proto3" json:"remain_count,omitempty"`
-	ResetType     ShopResetType          `protobuf:"varint,3,opt,name=reset_type,json=resetType,proto3,enum=app.external_payments.ShopResetType" json:"reset_type,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Status              PaymentDenyReason      `protobuf:"varint,1,opt,name=status,proto3,enum=app.external_payments.PaymentDenyReason" json:"status,omitempty"`
+	RemainCount         int64                  `protobuf:"varint,2,opt,name=remain_count,json=remainCount,proto3" json:"remain_count,omitempty"`
+	ResetType           ShopResetType          `protobuf:"varint,3,opt,name=reset_type,json=resetType,proto3,enum=app.external_payments.ShopResetType" json:"reset_type,omitempty"`
+	ProvisionalPurchase *ProvisionalPurchase   `protobuf:"bytes,4,opt,name=provisional_purchase,json=provisionalPurchase,proto3" json:"provisional_purchase,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *ItemStatusResponse) Reset() {
@@ -315,6 +316,73 @@ func (x *ItemStatusResponse) GetResetType() ShopResetType {
 	return ShopResetType_SHOP_RESET_TYPE_NONE
 }
 
+func (x *ItemStatusResponse) GetProvisionalPurchase() *ProvisionalPurchase {
+	if x != nil {
+		return x.ProvisionalPurchase
+	}
+	return nil
+}
+
+type ProvisionalPurchase struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopItemId    int64                  `protobuf:"varint,1,opt,name=shop_item_id,json=shopItemId,proto3" json:"shop_item_id,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	TransactionId string                 `protobuf:"bytes,3,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProvisionalPurchase) Reset() {
+	*x = ProvisionalPurchase{}
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProvisionalPurchase) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProvisionalPurchase) ProtoMessage() {}
+
+func (x *ProvisionalPurchase) ProtoReflect() protoreflect.Message {
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProvisionalPurchase.ProtoReflect.Descriptor instead.
+func (*ProvisionalPurchase) Descriptor() ([]byte, []int) {
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ProvisionalPurchase) GetShopItemId() int64 {
+	if x != nil {
+		return x.ShopItemId
+	}
+	return 0
+}
+
+func (x *ProvisionalPurchase) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *ProvisionalPurchase) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
 type ExecutePaymentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ShopItemId    int64                  `protobuf:"varint,1,opt,name=shop_item_id,json=shopItemId,proto3" json:"shop_item_id,omitempty"`
@@ -324,7 +392,7 @@ type ExecutePaymentRequest struct {
 
 func (x *ExecutePaymentRequest) Reset() {
 	*x = ExecutePaymentRequest{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[4]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -336,7 +404,7 @@ func (x *ExecutePaymentRequest) String() string {
 func (*ExecutePaymentRequest) ProtoMessage() {}
 
 func (x *ExecutePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[4]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -349,7 +417,7 @@ func (x *ExecutePaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecutePaymentRequest.ProtoReflect.Descriptor instead.
 func (*ExecutePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{4}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ExecutePaymentRequest) GetShopItemId() int64 {
@@ -368,7 +436,7 @@ type ExecutePaymentResponse struct {
 
 func (x *ExecutePaymentResponse) Reset() {
 	*x = ExecutePaymentResponse{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[5]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -380,7 +448,7 @@ func (x *ExecutePaymentResponse) String() string {
 func (*ExecutePaymentResponse) ProtoMessage() {}
 
 func (x *ExecutePaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[5]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -393,7 +461,7 @@ func (x *ExecutePaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecutePaymentResponse.ProtoReflect.Descriptor instead.
 func (*ExecutePaymentResponse) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{5}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ExecutePaymentResponse) GetStatus() PaymentDenyReason {
@@ -411,7 +479,7 @@ type GetProductListRequest struct {
 
 func (x *GetProductListRequest) Reset() {
 	*x = GetProductListRequest{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[6]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -423,7 +491,7 @@ func (x *GetProductListRequest) String() string {
 func (*GetProductListRequest) ProtoMessage() {}
 
 func (x *GetProductListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[6]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -436,7 +504,7 @@ func (x *GetProductListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductListRequest.ProtoReflect.Descriptor instead.
 func (*GetProductListRequest) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{6}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{7}
 }
 
 type ProductListItem struct {
@@ -462,7 +530,7 @@ type ProductListItem struct {
 
 func (x *ProductListItem) Reset() {
 	*x = ProductListItem{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[7]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -474,7 +542,7 @@ func (x *ProductListItem) String() string {
 func (*ProductListItem) ProtoMessage() {}
 
 func (x *ProductListItem) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[7]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -487,7 +555,7 @@ func (x *ProductListItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductListItem.ProtoReflect.Descriptor instead.
 func (*ProductListItem) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{7}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ProductListItem) GetShopItemId() int64 {
@@ -604,7 +672,7 @@ type GetProductListResponse struct {
 
 func (x *GetProductListResponse) Reset() {
 	*x = GetProductListResponse{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[8]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -616,7 +684,7 @@ func (x *GetProductListResponse) String() string {
 func (*GetProductListResponse) ProtoMessage() {}
 
 func (x *GetProductListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[8]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -629,7 +697,7 @@ func (x *GetProductListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductListResponse.ProtoReflect.Descriptor instead.
 func (*GetProductListResponse) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{8}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetProductListResponse) GetItems() []*ProductListItem {
@@ -649,7 +717,7 @@ type ReserveProvisionalPurchaseRequest struct {
 
 func (x *ReserveProvisionalPurchaseRequest) Reset() {
 	*x = ReserveProvisionalPurchaseRequest{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[9]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -661,7 +729,7 @@ func (x *ReserveProvisionalPurchaseRequest) String() string {
 func (*ReserveProvisionalPurchaseRequest) ProtoMessage() {}
 
 func (x *ReserveProvisionalPurchaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[9]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -674,7 +742,7 @@ func (x *ReserveProvisionalPurchaseRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ReserveProvisionalPurchaseRequest.ProtoReflect.Descriptor instead.
 func (*ReserveProvisionalPurchaseRequest) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{9}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ReserveProvisionalPurchaseRequest) GetShopItemId() int64 {
@@ -700,7 +768,7 @@ type ReserveProvisionalPurchaseResponse struct {
 
 func (x *ReserveProvisionalPurchaseResponse) Reset() {
 	*x = ReserveProvisionalPurchaseResponse{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[10]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -712,7 +780,7 @@ func (x *ReserveProvisionalPurchaseResponse) String() string {
 func (*ReserveProvisionalPurchaseResponse) ProtoMessage() {}
 
 func (x *ReserveProvisionalPurchaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[10]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -725,7 +793,7 @@ func (x *ReserveProvisionalPurchaseResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ReserveProvisionalPurchaseResponse.ProtoReflect.Descriptor instead.
 func (*ReserveProvisionalPurchaseResponse) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{10}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ReserveProvisionalPurchaseResponse) GetStatus() PaymentDenyReason {
@@ -743,7 +811,7 @@ type ReleaseProvisionalPurchaseRequest struct {
 
 func (x *ReleaseProvisionalPurchaseRequest) Reset() {
 	*x = ReleaseProvisionalPurchaseRequest{}
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[11]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -755,7 +823,7 @@ func (x *ReleaseProvisionalPurchaseRequest) String() string {
 func (*ReleaseProvisionalPurchaseRequest) ProtoMessage() {}
 
 func (x *ReleaseProvisionalPurchaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[11]
+	mi := &file_app_external_payments_external_payments_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -768,7 +836,7 @@ func (x *ReleaseProvisionalPurchaseRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ReleaseProvisionalPurchaseRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseProvisionalPurchaseRequest) Descriptor() ([]byte, []int) {
-	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{11}
+	return file_app_external_payments_external_payments_service_proto_rawDescGZIP(), []int{12}
 }
 
 var File_app_external_payments_external_payments_service_proto protoreflect.FileDescriptor
@@ -781,12 +849,19 @@ const file_app_external_payments_external_payments_service_proto_rawDesc = "" +
 	"\bis_maint\x18\x01 \x01(\bR\aisMaint\"5\n" +
 	"\x11ItemStatusRequest\x12 \n" +
 	"\fshop_item_id\x18\x01 \x01(\x03R\n" +
-	"shopItemId\"\xbe\x01\n" +
+	"shopItemId\"\x9d\x02\n" +
 	"\x12ItemStatusResponse\x12@\n" +
 	"\x06status\x18\x01 \x01(\x0e2(.app.external_payments.PaymentDenyReasonR\x06status\x12!\n" +
 	"\fremain_count\x18\x02 \x01(\x03R\vremainCount\x12C\n" +
 	"\n" +
-	"reset_type\x18\x03 \x01(\x0e2$.app.external_payments.ShopResetTypeR\tresetType\"9\n" +
+	"reset_type\x18\x03 \x01(\x0e2$.app.external_payments.ShopResetTypeR\tresetType\x12]\n" +
+	"\x14provisional_purchase\x18\x04 \x01(\v2*.app.external_payments.ProvisionalPurchaseR\x13provisionalPurchase\"\x99\x01\n" +
+	"\x13ProvisionalPurchase\x12 \n" +
+	"\fshop_item_id\x18\x01 \x01(\x03R\n" +
+	"shopItemId\x129\n" +
+	"\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12%\n" +
+	"\x0etransaction_id\x18\x03 \x01(\tR\rtransactionId\"9\n" +
 	"\x15ExecutePaymentRequest\x12 \n" +
 	"\fshop_item_id\x18\x01 \x01(\x03R\n" +
 	"shopItemId\"Z\n" +
@@ -856,7 +931,7 @@ func file_app_external_payments_external_payments_service_proto_rawDescGZIP() []
 }
 
 var file_app_external_payments_external_payments_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_app_external_payments_external_payments_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_app_external_payments_external_payments_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_app_external_payments_external_payments_service_proto_goTypes = []any{
 	(PaymentDenyReason)(0),                     // 0: app.external_payments.PaymentDenyReason
 	(ShopResetType)(0),                         // 1: app.external_payments.ShopResetType
@@ -864,43 +939,46 @@ var file_app_external_payments_external_payments_service_proto_goTypes = []any{
 	(*CheckMaintenanceResponse)(nil),           // 3: app.external_payments.CheckMaintenanceResponse
 	(*ItemStatusRequest)(nil),                  // 4: app.external_payments.ItemStatusRequest
 	(*ItemStatusResponse)(nil),                 // 5: app.external_payments.ItemStatusResponse
-	(*ExecutePaymentRequest)(nil),              // 6: app.external_payments.ExecutePaymentRequest
-	(*ExecutePaymentResponse)(nil),             // 7: app.external_payments.ExecutePaymentResponse
-	(*GetProductListRequest)(nil),              // 8: app.external_payments.GetProductListRequest
-	(*ProductListItem)(nil),                    // 9: app.external_payments.ProductListItem
-	(*GetProductListResponse)(nil),             // 10: app.external_payments.GetProductListResponse
-	(*ReserveProvisionalPurchaseRequest)(nil),  // 11: app.external_payments.ReserveProvisionalPurchaseRequest
-	(*ReserveProvisionalPurchaseResponse)(nil), // 12: app.external_payments.ReserveProvisionalPurchaseResponse
-	(*ReleaseProvisionalPurchaseRequest)(nil),  // 13: app.external_payments.ReleaseProvisionalPurchaseRequest
-	(*timestamppb.Timestamp)(nil),              // 14: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),                      // 15: google.protobuf.Empty
+	(*ProvisionalPurchase)(nil),                // 6: app.external_payments.ProvisionalPurchase
+	(*ExecutePaymentRequest)(nil),              // 7: app.external_payments.ExecutePaymentRequest
+	(*ExecutePaymentResponse)(nil),             // 8: app.external_payments.ExecutePaymentResponse
+	(*GetProductListRequest)(nil),              // 9: app.external_payments.GetProductListRequest
+	(*ProductListItem)(nil),                    // 10: app.external_payments.ProductListItem
+	(*GetProductListResponse)(nil),             // 11: app.external_payments.GetProductListResponse
+	(*ReserveProvisionalPurchaseRequest)(nil),  // 12: app.external_payments.ReserveProvisionalPurchaseRequest
+	(*ReserveProvisionalPurchaseResponse)(nil), // 13: app.external_payments.ReserveProvisionalPurchaseResponse
+	(*ReleaseProvisionalPurchaseRequest)(nil),  // 14: app.external_payments.ReleaseProvisionalPurchaseRequest
+	(*timestamppb.Timestamp)(nil),              // 15: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),                      // 16: google.protobuf.Empty
 }
 var file_app_external_payments_external_payments_service_proto_depIdxs = []int32{
 	0,  // 0: app.external_payments.ItemStatusResponse.status:type_name -> app.external_payments.PaymentDenyReason
 	1,  // 1: app.external_payments.ItemStatusResponse.reset_type:type_name -> app.external_payments.ShopResetType
-	0,  // 2: app.external_payments.ExecutePaymentResponse.status:type_name -> app.external_payments.PaymentDenyReason
-	0,  // 3: app.external_payments.ProductListItem.status:type_name -> app.external_payments.PaymentDenyReason
-	1,  // 4: app.external_payments.ProductListItem.reset_type:type_name -> app.external_payments.ShopResetType
-	9,  // 5: app.external_payments.GetProductListResponse.items:type_name -> app.external_payments.ProductListItem
-	14, // 6: app.external_payments.ReserveProvisionalPurchaseRequest.expires_at:type_name -> google.protobuf.Timestamp
-	0,  // 7: app.external_payments.ReserveProvisionalPurchaseResponse.status:type_name -> app.external_payments.PaymentDenyReason
-	15, // 8: app.external_payments.ExternalPaymentsService.Nop:input_type -> google.protobuf.Empty
-	4,  // 9: app.external_payments.ExternalPaymentsService.ItemStatus:input_type -> app.external_payments.ItemStatusRequest
-	6,  // 10: app.external_payments.ExternalPaymentsService.ExecutePayment:input_type -> app.external_payments.ExecutePaymentRequest
-	8,  // 11: app.external_payments.ExternalPaymentsService.GetProductList:input_type -> app.external_payments.GetProductListRequest
-	11, // 12: app.external_payments.ExternalPaymentsService.ReserveProvisionalPurchase:input_type -> app.external_payments.ReserveProvisionalPurchaseRequest
-	13, // 13: app.external_payments.ExternalPaymentsService.ReleaseProvisionalPurchase:input_type -> app.external_payments.ReleaseProvisionalPurchaseRequest
-	15, // 14: app.external_payments.ExternalPaymentsService.Nop:output_type -> google.protobuf.Empty
-	5,  // 15: app.external_payments.ExternalPaymentsService.ItemStatus:output_type -> app.external_payments.ItemStatusResponse
-	7,  // 16: app.external_payments.ExternalPaymentsService.ExecutePayment:output_type -> app.external_payments.ExecutePaymentResponse
-	10, // 17: app.external_payments.ExternalPaymentsService.GetProductList:output_type -> app.external_payments.GetProductListResponse
-	12, // 18: app.external_payments.ExternalPaymentsService.ReserveProvisionalPurchase:output_type -> app.external_payments.ReserveProvisionalPurchaseResponse
-	15, // 19: app.external_payments.ExternalPaymentsService.ReleaseProvisionalPurchase:output_type -> google.protobuf.Empty
-	14, // [14:20] is the sub-list for method output_type
-	8,  // [8:14] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	6,  // 2: app.external_payments.ItemStatusResponse.provisional_purchase:type_name -> app.external_payments.ProvisionalPurchase
+	15, // 3: app.external_payments.ProvisionalPurchase.expires_at:type_name -> google.protobuf.Timestamp
+	0,  // 4: app.external_payments.ExecutePaymentResponse.status:type_name -> app.external_payments.PaymentDenyReason
+	0,  // 5: app.external_payments.ProductListItem.status:type_name -> app.external_payments.PaymentDenyReason
+	1,  // 6: app.external_payments.ProductListItem.reset_type:type_name -> app.external_payments.ShopResetType
+	10, // 7: app.external_payments.GetProductListResponse.items:type_name -> app.external_payments.ProductListItem
+	15, // 8: app.external_payments.ReserveProvisionalPurchaseRequest.expires_at:type_name -> google.protobuf.Timestamp
+	0,  // 9: app.external_payments.ReserveProvisionalPurchaseResponse.status:type_name -> app.external_payments.PaymentDenyReason
+	16, // 10: app.external_payments.ExternalPaymentsService.Nop:input_type -> google.protobuf.Empty
+	4,  // 11: app.external_payments.ExternalPaymentsService.ItemStatus:input_type -> app.external_payments.ItemStatusRequest
+	7,  // 12: app.external_payments.ExternalPaymentsService.ExecutePayment:input_type -> app.external_payments.ExecutePaymentRequest
+	9,  // 13: app.external_payments.ExternalPaymentsService.GetProductList:input_type -> app.external_payments.GetProductListRequest
+	12, // 14: app.external_payments.ExternalPaymentsService.ReserveProvisionalPurchase:input_type -> app.external_payments.ReserveProvisionalPurchaseRequest
+	14, // 15: app.external_payments.ExternalPaymentsService.ReleaseProvisionalPurchase:input_type -> app.external_payments.ReleaseProvisionalPurchaseRequest
+	16, // 16: app.external_payments.ExternalPaymentsService.Nop:output_type -> google.protobuf.Empty
+	5,  // 17: app.external_payments.ExternalPaymentsService.ItemStatus:output_type -> app.external_payments.ItemStatusResponse
+	8,  // 18: app.external_payments.ExternalPaymentsService.ExecutePayment:output_type -> app.external_payments.ExecutePaymentResponse
+	11, // 19: app.external_payments.ExternalPaymentsService.GetProductList:output_type -> app.external_payments.GetProductListResponse
+	13, // 20: app.external_payments.ExternalPaymentsService.ReserveProvisionalPurchase:output_type -> app.external_payments.ReserveProvisionalPurchaseResponse
+	16, // 21: app.external_payments.ExternalPaymentsService.ReleaseProvisionalPurchase:output_type -> google.protobuf.Empty
+	16, // [16:22] is the sub-list for method output_type
+	10, // [10:16] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_app_external_payments_external_payments_service_proto_init() }
@@ -914,7 +992,7 @@ func file_app_external_payments_external_payments_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_external_payments_external_payments_service_proto_rawDesc), len(file_app_external_payments_external_payments_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

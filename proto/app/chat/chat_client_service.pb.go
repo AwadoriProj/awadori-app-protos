@@ -459,14 +459,16 @@ func (x *TopicSetting) GetVisible() bool {
 }
 
 type ChatDisplaySettings struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	WorldChannelVisible  bool                   `protobuf:"varint,1,opt,name=world_channel_visible,json=worldChannelVisible,proto3" json:"world_channel_visible,omitempty"`
-	WorldFilterText      bool                   `protobuf:"varint,2,opt,name=world_filter_text,json=worldFilterText,proto3" json:"world_filter_text,omitempty"`
-	WorldFilterStamp     bool                   `protobuf:"varint,3,opt,name=world_filter_stamp,json=worldFilterStamp,proto3" json:"world_filter_stamp,omitempty"`
-	WorldFilterEntertain bool                   `protobuf:"varint,4,opt,name=world_filter_entertain,json=worldFilterEntertain,proto3" json:"world_filter_entertain,omitempty"`
-	Topics               []*TopicSetting        `protobuf:"bytes,5,rep,name=topics,proto3" json:"topics,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	WorldChannelVisible    bool                   `protobuf:"varint,1,opt,name=world_channel_visible,json=worldChannelVisible,proto3" json:"world_channel_visible,omitempty"`
+	WorldFilterText        bool                   `protobuf:"varint,2,opt,name=world_filter_text,json=worldFilterText,proto3" json:"world_filter_text,omitempty"`
+	WorldFilterStamp       bool                   `protobuf:"varint,3,opt,name=world_filter_stamp,json=worldFilterStamp,proto3" json:"world_filter_stamp,omitempty"`
+	WorldFilterEntertain   bool                   `protobuf:"varint,4,opt,name=world_filter_entertain,json=worldFilterEntertain,proto3" json:"world_filter_entertain,omitempty"`
+	Topics                 []*TopicSetting        `protobuf:"bytes,5,rep,name=topics,proto3" json:"topics,omitempty"`
+	WorldFilterGachaResult bool                   `protobuf:"varint,6,opt,name=world_filter_gacha_result,json=worldFilterGachaResult,proto3" json:"world_filter_gacha_result,omitempty"`
+	WorldFilterLiveResult  bool                   `protobuf:"varint,7,opt,name=world_filter_live_result,json=worldFilterLiveResult,proto3" json:"world_filter_live_result,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *ChatDisplaySettings) Reset() {
@@ -532,6 +534,20 @@ func (x *ChatDisplaySettings) GetTopics() []*TopicSetting {
 		return x.Topics
 	}
 	return nil
+}
+
+func (x *ChatDisplaySettings) GetWorldFilterGachaResult() bool {
+	if x != nil {
+		return x.WorldFilterGachaResult
+	}
+	return false
+}
+
+func (x *ChatDisplaySettings) GetWorldFilterLiveResult() bool {
+	if x != nil {
+		return x.WorldFilterLiveResult
+	}
+	return false
 }
 
 type ClientSetChatSettingsRequest struct {
@@ -1089,13 +1105,15 @@ const file_app_chat_chat_client_service_proto_rawDesc = "" +
 	"\vWorldRoomID\x18\x02 \x01(\x03R\vWorldRoomID\"C\n" +
 	"\fTopicSetting\x12\x19\n" +
 	"\btopic_id\x18\x01 \x01(\x03R\atopicId\x12\x18\n" +
-	"\avisible\x18\x02 \x01(\bR\avisible\"\x89\x02\n" +
+	"\avisible\x18\x02 \x01(\bR\avisible\"\xfd\x02\n" +
 	"\x13ChatDisplaySettings\x122\n" +
 	"\x15world_channel_visible\x18\x01 \x01(\bR\x13worldChannelVisible\x12*\n" +
 	"\x11world_filter_text\x18\x02 \x01(\bR\x0fworldFilterText\x12,\n" +
 	"\x12world_filter_stamp\x18\x03 \x01(\bR\x10worldFilterStamp\x124\n" +
 	"\x16world_filter_entertain\x18\x04 \x01(\bR\x14worldFilterEntertain\x12.\n" +
-	"\x06topics\x18\x05 \x03(\v2\x16.app.chat.TopicSettingR\x06topics\"\x91\x02\n" +
+	"\x06topics\x18\x05 \x03(\v2\x16.app.chat.TopicSettingR\x06topics\x129\n" +
+	"\x19world_filter_gacha_result\x18\x06 \x01(\bR\x16worldFilterGachaResult\x127\n" +
+	"\x18world_filter_live_result\x18\a \x01(\bR\x15worldFilterLiveResult\"\x91\x02\n" +
 	"\x1cClientSetChatSettingsRequest\x129\n" +
 	"\x19special_focus_account_ids\x18\x01 \x03(\x03R\x16specialFocusAccountIds\x12\"\n" +
 	"\rchat_theme_id\x18\x02 \x01(\x03R\vchatThemeId\x12$\n" +

@@ -963,10 +963,11 @@ func (x *GetTryEventResponse) GetTryEvent() *entity.TryEvent {
 }
 
 type VisitTopRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EventId       int64                  `protobuf:"varint,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	EventId        int64                  `protobuf:"varint,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	SkipVisitCount bool                   `protobuf:"varint,2,opt,name=skip_visit_count,json=skipVisitCount,proto3" json:"skip_visit_count,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *VisitTopRequest) Reset() {
@@ -1006,10 +1007,18 @@ func (x *VisitTopRequest) GetEventId() int64 {
 	return 0
 }
 
+func (x *VisitTopRequest) GetSkipVisitCount() bool {
+	if x != nil {
+		return x.SkipVisitCount
+	}
+	return false
+}
+
 type VisitTopResponse struct {
-	state                     protoimpl.MessageState `protogen:"open.v1"`
-	Notification              *entity.Notification   `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
-	ChallengeMusicTotalMyRank int32                  `protobuf:"varint,2,opt,name=challenge_music_total_my_rank,json=challengeMusicTotalMyRank,proto3" json:"challenge_music_total_my_rank,omitempty"`
+	state                     protoimpl.MessageState        `protogen:"open.v1"`
+	Notification              *entity.Notification          `protobuf:"bytes,1,opt,name=notification,proto3" json:"notification,omitempty"`
+	ChallengeMusicTotalMyRank int32                         `protobuf:"varint,2,opt,name=challenge_music_total_my_rank,json=challengeMusicTotalMyRank,proto3" json:"challenge_music_total_my_rank,omitempty"`
+	ChallengeMusicScores      []*entity.ChallengeMusicScore `protobuf:"bytes,3,rep,name=challenge_music_scores,json=challengeMusicScores,proto3" json:"challenge_music_scores,omitempty"`
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
@@ -1056,6 +1065,13 @@ func (x *VisitTopResponse) GetChallengeMusicTotalMyRank() int32 {
 		return x.ChallengeMusicTotalMyRank
 	}
 	return 0
+}
+
+func (x *VisitTopResponse) GetChallengeMusicScores() []*entity.ChallengeMusicScore {
+	if x != nil {
+		return x.ChallengeMusicScores
+	}
+	return nil
 }
 
 var File_app_event_event_service_proto protoreflect.FileDescriptor
@@ -1115,12 +1131,14 @@ const file_app_event_event_service_proto_rawDesc = "" +
 	"\x12GetTryEventRequest\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\x03R\aeventId\"D\n" +
 	"\x13GetTryEventResponse\x12-\n" +
-	"\ttry_event\x18\x01 \x01(\v2\x10.entity.TryEventR\btryEvent\",\n" +
+	"\ttry_event\x18\x01 \x01(\v2\x10.entity.TryEventR\btryEvent\"V\n" +
 	"\x0fVisitTopRequest\x12\x19\n" +
-	"\bevent_id\x18\x01 \x01(\x03R\aeventId\"\x8e\x01\n" +
+	"\bevent_id\x18\x01 \x01(\x03R\aeventId\x12(\n" +
+	"\x10skip_visit_count\x18\x02 \x01(\bR\x0eskipVisitCount\"\xe1\x01\n" +
 	"\x10VisitTopResponse\x128\n" +
 	"\fnotification\x18\x01 \x01(\v2\x14.entity.NotificationR\fnotification\x12@\n" +
-	"\x1dchallenge_music_total_my_rank\x18\x02 \x01(\x05R\x19challengeMusicTotalMyRank2\xa4\x06\n" +
+	"\x1dchallenge_music_total_my_rank\x18\x02 \x01(\x05R\x19challengeMusicTotalMyRank\x12Q\n" +
+	"\x16challenge_music_scores\x18\x03 \x03(\v2\x1b.entity.ChallengeMusicScoreR\x14challengeMusicScores2\xa4\x06\n" +
 	"\fEventService\x12X\n" +
 	"\x0fExecuteBoxGacha\x12!.app.event.ExecuteBoxGachaRequest\x1a\".app.event.ExecuteBoxGachaResponse\x12R\n" +
 	"\rResetBoxGacha\x12\x1f.app.event.ResetBoxGachaRequest\x1a .app.event.ResetBoxGachaResponse\x12@\n" +
@@ -1171,6 +1189,7 @@ var file_app_event_event_service_proto_goTypes = []any{
 	(*entity.DeckDetail)(nil),                     // 22: entity.DeckDetail
 	(*entity.PlayerSimpleProfile)(nil),            // 23: entity.PlayerSimpleProfile
 	(*entity.TryEvent)(nil),                       // 24: entity.TryEvent
+	(*entity.ChallengeMusicScore)(nil),            // 25: entity.ChallengeMusicScore
 }
 var file_app_event_event_service_proto_depIdxs = []int32{
 	21, // 0: app.event.ExecuteBoxGachaResponse.notification:type_name -> entity.Notification
@@ -1185,29 +1204,30 @@ var file_app_event_event_service_proto_depIdxs = []int32{
 	15, // 9: app.event.GetChallengeMusicTotalRankingResponse.players:type_name -> app.event.ChallengeMusicTotalRankingPlayer
 	24, // 10: app.event.GetTryEventResponse.try_event:type_name -> entity.TryEvent
 	21, // 11: app.event.VisitTopResponse.notification:type_name -> entity.Notification
-	0,  // 12: app.event.EventService.ExecuteBoxGacha:input_type -> app.event.ExecuteBoxGachaRequest
-	2,  // 13: app.event.EventService.ResetBoxGacha:input_type -> app.event.ResetBoxGachaRequest
-	4,  // 14: app.event.EventService.GetRank:input_type -> app.event.GetRankRequest
-	6,  // 15: app.event.EventService.GetDeck:input_type -> app.event.GetDeckRequest
-	8,  // 16: app.event.EventService.GetRankingList:input_type -> app.event.GetRankingListRequest
-	11, // 17: app.event.EventService.GetChallengeMusicRanking:input_type -> app.event.GetChallengeMusicRankingRequest
-	14, // 18: app.event.EventService.GetChallengeMusicTotalRanking:input_type -> app.event.GetChallengeMusicTotalRankingRequest
-	17, // 19: app.event.EventService.GetTryEvent:input_type -> app.event.GetTryEventRequest
-	19, // 20: app.event.EventService.VisitTop:input_type -> app.event.VisitTopRequest
-	1,  // 21: app.event.EventService.ExecuteBoxGacha:output_type -> app.event.ExecuteBoxGachaResponse
-	3,  // 22: app.event.EventService.ResetBoxGacha:output_type -> app.event.ResetBoxGachaResponse
-	5,  // 23: app.event.EventService.GetRank:output_type -> app.event.GetRankResponse
-	7,  // 24: app.event.EventService.GetDeck:output_type -> app.event.GetDeckResponse
-	10, // 25: app.event.EventService.GetRankingList:output_type -> app.event.GetRankingListResponse
-	13, // 26: app.event.EventService.GetChallengeMusicRanking:output_type -> app.event.GetChallengeMusicRankingResponse
-	16, // 27: app.event.EventService.GetChallengeMusicTotalRanking:output_type -> app.event.GetChallengeMusicTotalRankingResponse
-	18, // 28: app.event.EventService.GetTryEvent:output_type -> app.event.GetTryEventResponse
-	20, // 29: app.event.EventService.VisitTop:output_type -> app.event.VisitTopResponse
-	21, // [21:30] is the sub-list for method output_type
-	12, // [12:21] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	25, // 12: app.event.VisitTopResponse.challenge_music_scores:type_name -> entity.ChallengeMusicScore
+	0,  // 13: app.event.EventService.ExecuteBoxGacha:input_type -> app.event.ExecuteBoxGachaRequest
+	2,  // 14: app.event.EventService.ResetBoxGacha:input_type -> app.event.ResetBoxGachaRequest
+	4,  // 15: app.event.EventService.GetRank:input_type -> app.event.GetRankRequest
+	6,  // 16: app.event.EventService.GetDeck:input_type -> app.event.GetDeckRequest
+	8,  // 17: app.event.EventService.GetRankingList:input_type -> app.event.GetRankingListRequest
+	11, // 18: app.event.EventService.GetChallengeMusicRanking:input_type -> app.event.GetChallengeMusicRankingRequest
+	14, // 19: app.event.EventService.GetChallengeMusicTotalRanking:input_type -> app.event.GetChallengeMusicTotalRankingRequest
+	17, // 20: app.event.EventService.GetTryEvent:input_type -> app.event.GetTryEventRequest
+	19, // 21: app.event.EventService.VisitTop:input_type -> app.event.VisitTopRequest
+	1,  // 22: app.event.EventService.ExecuteBoxGacha:output_type -> app.event.ExecuteBoxGachaResponse
+	3,  // 23: app.event.EventService.ResetBoxGacha:output_type -> app.event.ResetBoxGachaResponse
+	5,  // 24: app.event.EventService.GetRank:output_type -> app.event.GetRankResponse
+	7,  // 25: app.event.EventService.GetDeck:output_type -> app.event.GetDeckResponse
+	10, // 26: app.event.EventService.GetRankingList:output_type -> app.event.GetRankingListResponse
+	13, // 27: app.event.EventService.GetChallengeMusicRanking:output_type -> app.event.GetChallengeMusicRankingResponse
+	16, // 28: app.event.EventService.GetChallengeMusicTotalRanking:output_type -> app.event.GetChallengeMusicTotalRankingResponse
+	18, // 29: app.event.EventService.GetTryEvent:output_type -> app.event.GetTryEventResponse
+	20, // 30: app.event.EventService.VisitTop:output_type -> app.event.VisitTopResponse
+	22, // [22:31] is the sub-list for method output_type
+	13, // [13:22] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_app_event_event_service_proto_init() }

@@ -302,6 +302,8 @@ message app {
 			bool world_filter_stamp = 3;
 			bool world_filter_entertain = 4;
 			repeated TopicSetting topics = 5;
+			bool world_filter_gacha_result = 6;
+			bool world_filter_live_result = 7;
 		}
 
 		message ClientSetChatSettingsRequest {
@@ -393,6 +395,8 @@ message app {
 			MessageType_Chat_InviteLeague = 4;
 			MessageType_Chat_RoomDismiss = 5;
 			MessageType_System_FriendAdded = 6;
+			MessageType_Chat_GachaResult = 7;
+			MessageType_Chat_LiveResult = 8;
 		}
 
 		enum EIMType {
@@ -1329,11 +1333,13 @@ message app {
 
 		message VisitTopRequest {
 			int64 event_id = 1;
+			bool skip_visit_count = 2;
 		}
 
 		message VisitTopResponse {
 			.entity.Notification notification = 1;
 			int32 challenge_music_total_my_rank = 2;
+			repeated .entity.ChallengeMusicScore challenge_music_scores = 3;
 		}
 
 		service EventService {
@@ -1395,6 +1401,13 @@ message app {
 			PaymentDenyReason status = 1;
 			int64 remain_count = 2;
 			ShopResetType reset_type = 3;
+			ProvisionalPurchase provisional_purchase = 4;
+		}
+
+		message ProvisionalPurchase {
+			int64 shop_item_id = 1;
+			.google.protobuf.Timestamp expires_at = 2;
+			string transaction_id = 3;
 		}
 
 		message ExecutePaymentRequest {
@@ -1614,6 +1627,7 @@ message app {
 
 		message ConvertPointResponse {
 			.entity.Notification notification = 1;
+			repeated .entity.ConvertedResource converted_resources = 2;
 		}
 
 		message CheckMaintenanceGachaRequest {
@@ -1891,6 +1905,7 @@ message app {
 			repeated .entity.LiveEventReward event_reward = 2;
 			.entity.Notification notification = 3;
 			repeated .entity.RewardResource campaign_drop_rewards = 4;
+			int32 score_rank = 5;
 		}
 
 		message SkipChallengeLiveRequest {
@@ -1906,6 +1921,7 @@ message app {
 			repeated .entity.LiveEventReward event_reward = 2;
 			.entity.Notification notification = 3;
 			repeated .entity.RewardResource campaign_drop_rewards = 4;
+			int32 score_rank = 5;
 		}
 
 		message SkipTryLiveRequest {
@@ -1921,6 +1937,7 @@ message app {
 			repeated .entity.LiveEventReward event_reward = 2;
 			.entity.Notification notification = 3;
 			repeated .entity.RewardResource campaign_drop_rewards = 4;
+			int32 score_rank = 5;
 		}
 
 		message SaveSettingRequest {
@@ -2033,6 +2050,78 @@ message app {
 			repeated .entity.RewardResource gekisou_ranking_event_rewards = 14;
 			.entity.TryLiveResult try_result = 15;
 			.entity.Notification notification = 16;
+			.entity.ArenaPointChangeDetail league_point_detail = 17;
+			.entity.ArenaPointChangeDetail master_point_detail = 18;
+		}
+
+		message NotifyBattleLiveFinishedRequest {
+			.entity.LiveFinish live_finish = 1;
+			.entity.BattleLivePlayerResult player_result = 2;
+			repeated .entity.GekisouRanking gekisou_rankings = 3;
+			int32 player_count = 4;
+		}
+
+		message NotifyBattleLiveFinishedResponse {
+		}
+
+		message CompleteBattleLiveRequest {
+		}
+
+		message CompleteBattleLiveResponse {
+			repeated .entity.BattleLivePlayerResult player_result = 1;
+			.entity.GekisouRankingRewardState reward_state = 2;
+			repeated int64 reward_id = 3;
+			repeated .entity.RewardResource music_rewards = 4;
+			repeated int64 total_highscore_rating_reward_ids = 5;
+			repeated .entity.BandHighScoreRatingReward band_highscore_rating_rewards = 6;
+			repeated int64 battle_live_gekisou_reward_ids = 7;
+			repeated int64 battle_live_reward_ids = 8;
+			repeated .entity.LiveEventReward event_reward = 9;
+			repeated .entity.BattleLiveRewardResource battle_live_rewards = 10;
+			repeated .entity.RewardResource campaign_drop_rewards = 11;
+			int32 gekisou_ranking_event_rank = 12;
+			repeated .entity.RewardResource gekisou_ranking_event_rewards = 13;
+			.entity.TryLiveResult try_result = 14;
+			.entity.Notification notification = 15;
+		}
+
+		message NotifyArenaLiveFinishedRequest {
+			int64 arena_season_id = 1;
+			.entity.LiveFinish live_finish = 2;
+			.entity.BattleLivePlayerResult player_result = 3;
+			repeated .entity.GekisouRanking gekisou_rankings = 4;
+			int32 player_count = 5;
+		}
+
+		message NotifyArenaLiveFinishedResponse {
+		}
+
+		message CompleteArenaLiveRequest {
+			int64 arena_season_id = 1;
+			int64 arena_league_id = 2;
+		}
+
+		message CompleteArenaLiveResponse {
+			repeated .entity.BattleLivePlayerResult player_result = 1;
+			.entity.GekisouRankingRewardState reward_state = 2;
+			repeated int64 reward_id = 3;
+			repeated .entity.RewardResource music_rewards = 4;
+			repeated int64 arena_live_gekisou_reward_ids = 5;
+			repeated int64 arena_promotion_reward_ids = 6;
+			repeated int64 arena_live_reward_ids = 7;
+			int64 arena_daily_reward = 8;
+			int64 current_league_point = 9;
+			int64 diff_league_point = 10;
+			int64 current_master_point = 11;
+			int64 diff_master_point = 12;
+			repeated .entity.LiveEventReward event_reward = 13;
+			repeated .entity.RewardResource campaign_drop_rewards = 14;
+			int32 gekisou_ranking_event_rank = 15;
+			repeated .entity.RewardResource gekisou_ranking_event_rewards = 16;
+			.entity.TryLiveResult try_result = 17;
+			.entity.Notification notification = 18;
+			.entity.ArenaPointChangeDetail league_point_detail = 19;
+			.entity.ArenaPointChangeDetail master_point_detail = 20;
 		}
 
 		service LiveService {
@@ -2080,6 +2169,10 @@ message app {
 
 			rpc FinishArenaLive (.app.live.FinishArenaLiveRequest) returns (.app.live.FinishArenaLiveResponse);
 			rpc GetArenaLiveResult (.app.live.GetArenaLiveResultRequest) returns (.app.live.GetArenaLiveResultResponse);
+			rpc NotifyBattleLiveFinished (.app.live.NotifyBattleLiveFinishedRequest) returns (.app.live.NotifyBattleLiveFinishedResponse);
+			rpc CompleteBattleLive (.app.live.CompleteBattleLiveRequest) returns (.app.live.CompleteBattleLiveResponse);
+			rpc NotifyArenaLiveFinished (.app.live.NotifyArenaLiveFinishedRequest) returns (.app.live.NotifyArenaLiveFinishedResponse);
+			rpc CompleteArenaLive (.app.live.CompleteArenaLiveRequest) returns (.app.live.CompleteArenaLiveResponse);
 		}
 	}
 
@@ -2170,6 +2263,7 @@ message app {
 		message VersionResponse {
 			string version = 1;
 			string resource_version = 2;
+			string patch_version = 3;
 		}
 
 		service MasterdataService {
@@ -2511,6 +2605,7 @@ message app {
 			string iap_apple_account_binding = 9;
 			int32 chat_report_used_today = 100;
 			repeated int64 room_ids = 101;
+			string battle_ticket = 102;
 		}
 
 		message EditProfileRequest {
@@ -2817,6 +2912,7 @@ message app {
 			string cpServerId = 2;
 			string cpServerName = 3;
 			uint32 isNewUser = 4;
+			string battleTicket = 5;
 		}
 
 		message PlayerPreLoginResponse {
@@ -3479,6 +3575,20 @@ message entity {
 		bool is_new = 4;
 	}
 
+	message ArenaPointChangeDetail {
+		int64 before_point = 1;
+		int64 after_point = 2;
+		int64 diff_point = 3;
+		int64 gain_point = 4;
+		int64 base_point = 5;
+		int64 adjusted_point = 6;
+		int64 high_point_penalty = 7;
+		int64 catch_up_bonus = 8;
+		int64 support_item_point = 9;
+		int64 min_guarantee_point = 10;
+		int64 after_rank_id = 11;
+	}
+
 	message BandItem {
 		int64 master_id = 1;
 		int32 level = 2;
@@ -3636,6 +3746,21 @@ message entity {
 		uint64 id = 1;
 	}
 
+	enum ClientVersionPlatform {
+		CLIENT_VERSION_PLATFORM_ALL = 0;
+		CLIENT_VERSION_PLATFORM_IOS = 1;
+		CLIENT_VERSION_PLATFORM_ANDROID = 2;
+	}
+
+	message ClientVersionSetting {
+		int64 id = 1;
+		ClientVersionPlatform platform = 2;
+		string required_version = 3;
+		string recommended_version = 4;
+		int64 start_at = 5;
+		string memo = 6;
+	}
+
 	message Comeback {
 		int64 last_login_date = 1;
 		int64 comeback_at = 2;
@@ -3716,6 +3841,11 @@ message entity {
 	message ChallengeLive {
 		int64 event_id = 1;
 		int32 point = 2;
+	}
+
+	message ChallengeMusicScore {
+		int64 challenge_music_id = 1;
+		int32 high_score = 2;
 	}
 
 	message TryProgress {
@@ -3895,6 +4025,7 @@ message entity {
 		LimitationType limitation_type = 1;
 		string message = 2;
 		int64 limitation_id = 3;
+		int64 end_at = 4;
 	}
 
 	enum GekisouRankigType {
@@ -3987,6 +4118,7 @@ message entity {
 		int32 just_count = 2;
 		int32 combo = 3;
 		int32 luck_point = 4;
+		int32 gekisou_mission_type = 5;
 	}
 
 	message JudgementSummary {

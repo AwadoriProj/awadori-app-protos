@@ -80,6 +80,8 @@ const (
 	MessageType_MessageType_Chat_InviteLeague  MessageType = 4
 	MessageType_MessageType_Chat_RoomDismiss   MessageType = 5
 	MessageType_MessageType_System_FriendAdded MessageType = 6
+	MessageType_MessageType_Chat_GachaResult   MessageType = 7
+	MessageType_MessageType_Chat_LiveResult    MessageType = 8
 )
 
 // Enum value maps for MessageType.
@@ -92,6 +94,8 @@ var (
 		4: "MessageType_Chat_InviteLeague",
 		5: "MessageType_Chat_RoomDismiss",
 		6: "MessageType_System_FriendAdded",
+		7: "MessageType_Chat_GachaResult",
+		8: "MessageType_Chat_LiveResult",
 	}
 	MessageType_value = map[string]int32{
 		"MessageType_Chat_Emoji":         0,
@@ -101,6 +105,8 @@ var (
 		"MessageType_Chat_InviteLeague":  4,
 		"MessageType_Chat_RoomDismiss":   5,
 		"MessageType_System_FriendAdded": 6,
+		"MessageType_Chat_GachaResult":   7,
+		"MessageType_Chat_LiveResult":    8,
 	}
 )
 
@@ -1270,7 +1276,7 @@ const file_app_chat_chat_common_proto_rawDesc = "" +
 	"\tgmChatOpt\x12\x10\n" +
 	"\fChatOpt_None\x10\x00\x12\x15\n" +
 	"\x11ChatOpt_GetForbid\x10\x01\x12\x15\n" +
-	"\x11ChatOpt_SetForbid\x10\x02*\xf2\x01\n" +
+	"\x11ChatOpt_SetForbid\x10\x02*\xb5\x02\n" +
 	"\vMessageType\x12\x1a\n" +
 	"\x16MessageType_Chat_Emoji\x10\x00\x12\x19\n" +
 	"\x15MessageType_Chat_Text\x10\x01\x12\"\n" +
@@ -1278,7 +1284,9 @@ const file_app_chat_chat_common_proto_rawDesc = "" +
 	"\x1bMessageType_Chat_InviteTeam\x10\x03\x12!\n" +
 	"\x1dMessageType_Chat_InviteLeague\x10\x04\x12 \n" +
 	"\x1cMessageType_Chat_RoomDismiss\x10\x05\x12\"\n" +
-	"\x1eMessageType_System_FriendAdded\x10\x06*#\n" +
+	"\x1eMessageType_System_FriendAdded\x10\x06\x12 \n" +
+	"\x1cMessageType_Chat_GachaResult\x10\a\x12\x1f\n" +
+	"\x1bMessageType_Chat_LiveResult\x10\b*#\n" +
 	"\aEIMType\x12\v\n" +
 	"\aIM_Peer\x10\x00\x12\v\n" +
 	"\aIM_Room\x10\x04B\x14\xaa\x02\x11App.Protobuf.Chatb\x06proto3"

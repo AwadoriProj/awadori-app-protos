@@ -62,6 +62,7 @@ type VersionResponse struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Version         string                 `protobuf:"bytes,1,opt,name=version,proto3" json:"version,omitempty"`
 	ResourceVersion string                 `protobuf:"bytes,2,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`
+	PatchVersion    string                 `protobuf:"bytes,3,opt,name=patch_version,json=patchVersion,proto3" json:"patch_version,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -110,15 +111,23 @@ func (x *VersionResponse) GetResourceVersion() string {
 	return ""
 }
 
+func (x *VersionResponse) GetPatchVersion() string {
+	if x != nil {
+		return x.PatchVersion
+	}
+	return ""
+}
+
 var File_app_masterdata_masterdata_service_proto protoreflect.FileDescriptor
 
 const file_app_masterdata_masterdata_service_proto_rawDesc = "" +
 	"\n" +
 	"'app/masterdata/masterdata_service.proto\x12\x0eapp.masterdata\x1a*entity/method_options/method_options.proto\"\x10\n" +
-	"\x0eVersionRequest\"V\n" +
+	"\x0eVersionRequest\"{\n" +
 	"\x0fVersionResponse\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12)\n" +
-	"\x10resource_version\x18\x02 \x01(\tR\x0fresourceVersion2e\n" +
+	"\x10resource_version\x18\x02 \x01(\tR\x0fresourceVersion\x12#\n" +
+	"\rpatch_version\x18\x03 \x01(\tR\fpatchVersion2e\n" +
 	"\x11MasterdataService\x12P\n" +
 	"\aVersion\x12\x1e.app.masterdata.VersionRequest\x1a\x1f.app.masterdata.VersionResponse\"\x04\x88\xb5\x18\x01B\x1a\xaa\x02\x17App.Protobuf.Masterdatab\x06proto3"
 
